@@ -7,29 +7,29 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-07-13 14:52+0000\n"
-"PO-Revision-Date: 2023-07-29 13:10+0000\n"
-"Last-Translator: Francesco Foresti <francesco.foresti@ooops404.com>\n"
+"PO-Revision-Date: 2024-10-22 10:06+0000\n"
+"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: \n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #. module: l10n_it_financial_statements_report
 #. odoo-python
 #: code:addons/l10n_it_financial_statements_report/report/financial_statements_report_xlsx.py:0
 #, python-format
 msgid "%(column)s BALANCE: %(curr_or_amount)s %(amount_or_curr)s"
-msgstr ""
+msgstr "%(column)s SALDO: %(curr_or_amount)s %(amount_or_curr)s"
 
 #. module: l10n_it_financial_statements_report
 #. odoo-python
 #: code:addons/l10n_it_financial_statements_report/report/financial_statements_report.py:0
 #, python-format
 msgid "ASSETS"
-msgstr "ATTIVITÀ"
+msgstr "CESPITI"
 
 #. module: l10n_it_financial_statements_report
 #. odoo-python
@@ -67,7 +67,7 @@ msgstr "Tutte le registrazioni confermate"
 #. module: l10n_it_financial_statements_report
 #: model:ir.model.fields.selection,name:l10n_it_financial_statements_report.selection__account_account__financial_statements_report_section__assets
 msgid "Assets"
-msgstr "Attività"
+msgstr "Cespiti"
 
 #. module: l10n_it_financial_statements_report
 #. odoo-python
@@ -112,6 +112,8 @@ msgstr "Impossibile filtrare righe con attributo `%s`."
 msgid ""
 "Cannot filter lines with function `%(function_name)s(%(function_args)s)`."
 msgstr ""
+"Non si possono filtrare le righe con la funzione "
+"`%(function_name)s(%(function_args)s)`."
 
 #. module: l10n_it_financial_statements_report
 #. odoo-python
@@ -265,6 +267,8 @@ msgid ""
 "Financial Statements can be computed only if selected\n"
 "                        company have only one unaffected earnings account."
 msgstr ""
+"Il Bilancio Contabile può essere calcolato solo se l'azienda selezionata\n"
+"                            ha un solo conto di risultato economico."
 
 #. module: l10n_it_financial_statements_report
 #: model_terms:ir.ui.view,arch_db:l10n_it_financial_statements_report.financial_statements_report_filters
@@ -276,7 +280,7 @@ msgstr "Da:"
 #: code:addons/l10n_it_financial_statements_report/report/financial_statements_report_xlsx.py:0
 #, python-format
 msgid "From: %(from_)s To: %(to)s"
-msgstr ""
+msgstr "Da: %(from_)s A: %(to)s"
 
 #. module: l10n_it_financial_statements_report
 #. odoo-python
