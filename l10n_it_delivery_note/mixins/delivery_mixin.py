@@ -11,7 +11,7 @@ def _default_volume_uom(model):
 
 def _domain_volume_uom(model):
     uom_category_id = model.env.ref(
-        "uom.product_uom_categ_vol", raise_if_not_found=False
+        "uom.product_uom_cubic_meter", raise_if_not_found=False
     )
 
     return [("category_id", "=", uom_category_id.id)]
@@ -23,7 +23,7 @@ def _default_weight_uom(model):
 
 def _domain_weight_uom(model):
     uom_category_id = model.env.ref(
-        "uom.product_uom_categ_kgm", raise_if_not_found=False
+        "uom.product_uom_kgm", raise_if_not_found=False
     )
 
     return [("category_id", "=", uom_category_id.id)]
