@@ -3,15 +3,21 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
-from odoo.tools import float_compare, html2plaintext
-
 from odoo.addons.base.models.ir_qweb_fields import Markup
 from odoo.addons.l10n_it_edi.models.account_move import get_date, get_float, get_text
+from odoo.exceptions import UserError
+from odoo.tools import float_compare, html2plaintext
 
 
 class AccountMoveInherit(models.Model):
     _inherit = "account.move"
+
+    l10n_it_edi_attachment_id = fields.Many2one(
+        "ir.attachment",
+        string="FatturaPA Attachment",
+        compute="_compute_l10n_it_edi_attachment_id",
+        store=False
+    )
 
     l10n_it_edi_protocol_number = fields.Char(size=64, copy=False)
     l10n_it_edi_tax_representative_id = fields.Many2one(
@@ -53,10 +59,10 @@ class AccountMoveInherit(models.Model):
         string="Art. 73",
         readonly=True,
         help="Indicates whether the document has been issued according to "
-        "methods and terms laid down in a ministerial decree under the "
-        "terms of Article 73 of Italian Presidential Decree 633/72 (this "
-        "enables the seller/provider to issue in the same year several "
-        "documents with same number)",
+             "methods and terms laid down in a ministerial decree under the "
+             "terms of Article 73 of Italian Presidential Decree 633/72 (this "
+             "enables the seller/provider to issue in the same year several "
+             "documents with same number)",
         copy=False,
     )
     l10n_it_edi_related_invoice_code = fields.Char(
@@ -68,15 +74,15 @@ class AccountMoveInherit(models.Model):
     l10n_it_edi_stabile_organizzazione_indirizzo = fields.Char(
         string="Organization Address",
         help="The fields must be entered only when the seller/provider is "
-        "non-resident, with a stable organization in Italy. Address of "
-        "the stable organization in Italy (street name, square, etc.)",
+             "non-resident, with a stable organization in Italy. Address of "
+             "the stable organization in Italy (street name, square, etc.)",
         readonly=True,
         copy=False,
     )
     l10n_it_edi_stabile_organizzazione_civico = fields.Char(
         string="Organization Street Number",
         help="Street number of the address (no need to specify if already "
-        "present in the address field)",
+             "present in the address field)",
         readonly=True,
         copy=False,
     )
@@ -92,9 +98,9 @@ class AccountMoveInherit(models.Model):
     l10n_it_edi_stabile_organizzazione_provincia = fields.Char(
         string="Organization Province",
         help="Acronym of the Province to which the municipality indicated "
-        "in the information element 1.2.3.4 <Comune> belongs. "
-        "Must be filled if the information element 1.2.3.6 <Nazione> is "
-        "equal to IT",
+             "in the information element 1.2.3.4 <Comune> belongs. "
+             "Must be filled if the information element 1.2.3.6 <Nazione> is "
+             "equal to IT",
         readonly=True,
         copy=False,
     )
@@ -105,15 +111,20 @@ class AccountMoveInherit(models.Model):
         copy=False,
     )
     l10n_it_edi_amount_untaxed = fields.Monetary(
-        string="E-Invoice Untaxed Amount", readonly=True
+        string="E-Invoice Untaxed Amount",
+        readonly=True,
+        currency_field="currency_id"
     )
     l10n_it_edi_amount_tax = fields.Monetary(
-        string="E-Invoice Tax Amount", readonly=True
+        string="E-Invoice Tax Amount",
+        readonly=True,
+        currency_field="currency_id"
     )
     l10n_it_edi_amount_total = fields.Monetary(
         string="E-Invoice Total Amount",
         compute="_compute_l10n_it_amount_total",
         readonly=True,
+        currency_field="currency_id"
     )
     l10n_it_edi_validation_message = fields.Text(
         compute="_compute_l10n_it_edi_validation_message"
@@ -122,14 +133,33 @@ class AccountMoveInherit(models.Model):
     # -------------------------------------------------------------------------
     # Computes
     # -------------------------------------------------------------------------
+    @api.depends('attachment_ids', 'state')
+    def _compute_l10n_it_edi_attachment_id(self):
+
+        for move in self:
+            xml_attachment = False
+
+            candidates = move.attachment_ids.filtered(
+                lambda a: a.mimetype in ['application/xml', 'text/xml']
+                          and a.name.endswith('.xml')
+            )
+
+            it_files = candidates.filtered(lambda a: a.name.startswith('IT'))
+
+            if it_files:
+                xml_attachment = it_files[0]
+            elif candidates:
+                xml_attachment = candidates[0]
+
+            move.l10n_it_edi_attachment_id = xml_attachment
 
     @api.depends("l10n_it_edi_attachment_id")
     def _compute_l10n_it_edi_attachment_preview_link(self):
+        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
         for move in self:
             if move.l10n_it_edi_attachment_id:
                 move.l10n_it_edi_attachment_preview_link = (
-                    move.get_base_url()
-                    + f"/fatturapa/preview/{move.l10n_it_edi_attachment_id.id}"
+                    f"{base_url}/fatturapa/preview/{move.l10n_it_edi_attachment_id.id}"
                 )
             else:
                 move.l10n_it_edi_attachment_preview_link = ""
@@ -150,9 +180,6 @@ class AccountMoveInherit(models.Model):
     @api.depends(
         "move_type",
         "state",
-        "amount_untaxed",
-        "amount_tax",
-        "amount_total",
         "l10n_it_edi_attachment_id",
         "l10n_it_edi_amount_untaxed",
         "l10n_it_edi_amount_tax",
@@ -163,11 +190,11 @@ class AccountMoveInherit(models.Model):
 
         invoices_to_check = self.filtered(
             lambda inv: inv.is_purchase_document()
-            and inv.state in ["draft", "posted"]
-            and inv.l10n_it_edi_attachment_id
+                        and inv.state in ["draft", "posted"]
+                        and inv.l10n_it_edi_attachment_id
         )
         for invoice in invoices_to_check:
-            error_messages = list()
+            error_messages = []
 
             if error_message := invoice._l10n_it_edi_check_amount_untaxed():
                 error_messages.append(error_message)
@@ -178,9 +205,8 @@ class AccountMoveInherit(models.Model):
             if error_message := invoice._l10n_it_edi_check_amount_total():
                 error_messages.append(error_message)
 
-            if not error_messages:
-                continue
-            invoice.l10n_it_edi_validation_message = ",\n".join(error_messages) + "."
+            if error_messages:
+                invoice.l10n_it_edi_validation_message = ",\n".join(error_messages) + "."
 
     # -------------------------------------------------------------------------
     # Business actions
@@ -230,7 +256,7 @@ class AccountMoveInherit(models.Model):
                 if not causale:
                     continue
                 causale_list_200 = [
-                    causale[i : i + 200] for i in range(0, len(causale), 200)
+                    causale[i: i + 200] for i in range(0, len(causale), 200)
                 ]
                 for causale200 in causale_list_200:
                     causale_list.append(causale200)
@@ -297,8 +323,8 @@ class AccountMoveInherit(models.Model):
 
         for xpath, label in [
             (
-                ".//DatiGenerali/DatiTrasporto",
-                self.env._("Transport informations from XML file:"),
+                    ".//DatiGenerali/DatiTrasporto",
+                    self.env._("Transport informations from XML file:"),
             ),
             (".//DatiVeicoli", self.env._("Vehicle informations from XML file:")),
         ]:
@@ -532,10 +558,10 @@ class AccountMoveInherit(models.Model):
         if (
             edi_amount
             and float_compare(
-                amount,
-                abs(edi_amount),
-                precision_rounding=self.currency_id.rounding,
-            )
+            amount,
+            abs(edi_amount),
+            precision_rounding=self.currency_id.rounding,
+        )
             != 0
         ):
             return message
