@@ -11,8 +11,6 @@ from odoo.exceptions import UserError
 from ..mixins.delivery_mixin import (
     _default_volume_uom,
     _default_weight_uom,
-    _domain_volume_uom,
-    _domain_weight_uom,
 )
 from ..mixins.picking_checker import ALLOWED_PICKING_STATES
 
@@ -68,14 +66,8 @@ class StockDeliveryNote(models.Model):
     def _default_volume_uom(self):
         return _default_volume_uom(self)
 
-    def _domain_volume_uom(self):
-        return _domain_volume_uom(self)
-
     def _default_weight_uom(self):
         return _default_weight_uom(self)
-
-    def _domain_weight_uom(self):
-        return _domain_weight_uom(self)
 
     active = fields.Boolean(default=True)
     name = fields.Char(
@@ -159,7 +151,6 @@ class StockDeliveryNote(models.Model):
         "uom.uom",
         string="Volume UoM",
         default=_default_volume_uom,
-        domain=_domain_volume_uom,
     )
     gross_weight = fields.Float(
         string="Gross weight",
@@ -171,7 +162,6 @@ class StockDeliveryNote(models.Model):
         "uom.uom",
         string="Gross weight UoM",
         default=_default_weight_uom,
-        domain=_domain_weight_uom,
     )
     net_weight = fields.Float(
         string="Net weight",
@@ -183,7 +173,6 @@ class StockDeliveryNote(models.Model):
         "uom.uom",
         string="Net weight UoM",
         default=_default_weight_uom,
-        domain=_domain_weight_uom,
     )
 
     transport_condition_id = fields.Many2one(
