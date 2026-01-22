@@ -101,16 +101,17 @@ class AccountJournal(models.Model):
         """
         attachment_model = self.env["ir.attachment"]
         attachments = attachment_model.browse(attachment_ids)
-        l10n_it_edi_format = next(
-            filter(
-                lambda fmt: fmt["format"] == "l10n_it_edi",
-                attachment_model._get_edi_supported_formats(),
-            )
-        )
-        l10n_it_edi_check, l10n_it_edi_decoder = (
-            l10n_it_edi_format["check"],
-            l10n_it_edi_format["decoder"],
-        )
+        l10n_it_edi_decoder = self.env['account.move']._get_edi_decoder({'import_file_type': 'l10n_it.fatturapa'})
+        # l10n_it_edi_format = next(
+        #     filter(
+        #         lambda fmt: fmt["format"] == "l10n_it_edi",
+        #         attachment_model._get_edi_supported_formats(),
+        #     )
+        # )
+        # l10n_it_edi_check, l10n_it_edi_decoder = (
+        #     l10n_it_edi_format["check"],
+        #     l10n_it_edi_format["decoder"],
+        # )
 
         e_invoice_attachments = attachment_model.browse()
         splitted_attachments_values = dict()
@@ -147,6 +148,6 @@ class AccountJournal(models.Model):
 
         return (e_invoice_attachments | other_attachments).ids
 
-    def _create_document_from_attachment(self, attachment_ids):
-        attachment_ids = self._l10n_it_edi_extension_split_attachments(attachment_ids)
-        return super()._create_document_from_attachment(attachment_ids)
+    # def _create_document_from_attachment(self, attachment_ids):
+    #     attachment_ids = self._l10n_it_edi_extension_split_attachments(attachment_ids)
+    #     return super()._create_document_from_attachment(attachment_ids)

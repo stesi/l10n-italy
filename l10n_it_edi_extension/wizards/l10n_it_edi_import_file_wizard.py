@@ -58,35 +58,59 @@ class EInvoiceImportFileWizard(models.TransientModel):
                                 "type": "binary",
                             }
                         )
-
-                        if not attachment._is_l10n_it_edi_import_file():
+                        
+                        file_data = self.env['account.move']._to_files_data(attachment)
+                        if not self. env['account.move']._is_l10n_it_edi_import_file(attachment):
                             _logger.info(f"Skipping {filename}, not an XML/P7M file")
                             attachment.unlink()
                             continue
+                        moves |=self.env['account.move']._create_records_from_attachments(attachment)
+                            # _logger.warning(file)
+                            # raise Exception(file)
+                            # for current_attachment in splitted_attachments:
+                            #         move = (
+                            #             self.env["account.move"]
+                            #             .with_company(company)
+                            #             .create({})
+                            #         )
+                            #         attachment.write(
+                            #             {
+                            #                 "res_model": "account.move",
+                            #                 "res_id": move.id,
+                            #                 "res_field": "l10n_it_edi_attachment_file",
+                            #             }
+                            #         )
 
-                        for file_data in attachment._decode_edi_l10n_it_edi(
-                            filename, content
-                        ):
-                            move = (
-                                self.env["account.move"]
-                                .with_company(company)
-                                .create({})
-                            )
-                            attachment.write(
-                                {
-                                    "res_model": "account.move",
-                                    "res_id": move.id,
-                                    "res_field": "l10n_it_edi_attachment_file",
-                                }
-                            )
+                            #         move.with_context(
+                            #             account_predictive_bills_disable_prediction=True,
+                            #             no_new_invoice=True,
+                            #         ).message_post(attachment_ids=current_attachment.get('attachment').ids)
 
-                            move.with_context(
-                                account_predictive_bills_disable_prediction=True,
-                                no_new_invoice=True,
-                            ).message_post(attachment_ids=attachment.ids)
+                            #         move._l10n_it_edi_import_invoice(move, file_data, True)
+                            #         moves |= move
+                        # for file_data in attachment._decode_edi_l10n_it_edi(
+                        #     filename, content
+                        # ):
+                        #     move = (
+                        #         self.env["account.move"]
+                        #         .with_company(company)
+                        #         .create({})
+                        #     )
+                        #     attachment.write(
+                        #         {
+                        #             "res_model": "account.move",
+                        #             "res_id": move.id,
+                        #             "res_field": "l10n_it_edi_attachment_file",
+                        #         }
+                        #     )
 
-                            move._l10n_it_edi_import_invoice(move, file_data, True)
-                            moves |= move
+                        #     move.with_context(
+                        #         account_predictive_bills_disable_prediction=True,
+                        #         no_new_invoice=True,
+                        #     ).message_post(attachment_ids=attachment.ids)
+
+                        #     move._l10n_it_edi_import_invoice(move, file_data, True)
+                        #     moves |= move
 
         return {
             "view_type": "form",
