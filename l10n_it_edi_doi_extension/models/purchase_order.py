@@ -1,4 +1,4 @@
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
@@ -208,7 +208,7 @@ class PurchaseOrder(models.Model):
             )
             if declaration_tax_lines and not order.l10n_it_edi_doi_id:
                 errors.append(
-                    _(
+                    self.env._(
                         "Given the tax %s is applied, there should be a "
                         "Declaration of Intent selected.",
                         doi_tax.name,
@@ -216,7 +216,7 @@ class PurchaseOrder(models.Model):
                 )
             if any(line.taxes_id != doi_tax for line in declaration_tax_lines):
                 errors.append(
-                    _(
+                    self.env._(
                         "A line using tax %s should not contain any other taxes",
                         doi_tax.name,
                     )
@@ -253,7 +253,8 @@ class PurchaseOrder(models.Model):
     def action_open_declaration_of_intent(self):
         self.ensure_one()
         return {
-            "name": _("Declaration of Intent for %s", self.display_name),
+            "name": self.env._("Declaration of Intent for %s", self.display_name),
+            "path": "declaration-intent-form",
             "type": "ir.actions.act_window",
             "view_mode": "form",
             "res_model": "l10n_it_edi_doi.declaration_of_intent",
