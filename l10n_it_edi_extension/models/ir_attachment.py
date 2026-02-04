@@ -1,3 +1,8 @@
+import logging
+from io import BytesIO
+
+from lxml import etree
+
 from odoo import api, models, tools
 from odoo.exceptions import UserError
 
