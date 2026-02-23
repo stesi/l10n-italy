@@ -24,6 +24,11 @@ class AccountMoveInherit(models.Model):
         string="Preview link",
         compute="_compute_l10n_it_edi_attachment_preview_link",
     )
+    l10n_it_edi_ext_attachment_in_id = fields.Many2one(
+        comodel_name="ir.attachment",
+        string="Imported Electronic Bill",
+        readonly=True,
+    )
     l10n_it_edi_line_ids = fields.One2many(
         "l10n_it_edi.line",
         "invoice_id",
@@ -202,6 +207,20 @@ class AccountMoveInherit(models.Model):
             "url": self.l10n_it_edi_attachment_preview_link,
             "target": "new",
         }
+
+    def _get_invoice_legal_documents(self, filetype, allow_fallback=False):
+        self.ensure_one()
+
+        if filetype == "fatturapa":
+            if fatturapa_attachment := self.l10n_it_edi_ext_attachment_in_id:
+                return {
+                    "filename": fatturapa_attachment.name,
+                    "filetype": "xml",
+                    "content": fatturapa_attachment.raw,
+                }
+        return super()._get_invoice_legal_documents(
+            filetype, allow_fallback=allow_fallback
+        )
 
     # -------------------------------------------------------------------------
     # Helpers
@@ -802,5 +821,8 @@ class AccountMoveInherit(models.Model):
             "tax_representative",
         ):
             invoice.l10n_it_edi_tax_representative_id = tax_representative
+
+        if invoice and (attachment := data["attachment"]):
+            invoice.l10n_it_edi_ext_attachment_in_id = attachment.id
 
         return invoice
