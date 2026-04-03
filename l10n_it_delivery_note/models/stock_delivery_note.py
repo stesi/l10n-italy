@@ -55,11 +55,16 @@ class StockDeliveryNote(models.Model):
         return self.env.company
 
     def _default_type(self):
+        self.env.cr.execute(
+            "SELECT 1 FROM information_schema.tables "
+            "WHERE table_name = 'stock_delivery_note_type' LIMIT 1"
+        )
+        if not self.env.cr.fetchone():
+            return self.env["stock.delivery.note.type"]
         return self.env["stock.delivery.note.type"].search(
-            [
-                ("code", "=", "outgoing"),
-                ("company_id", "=", self.env.company.id),
-            ],
+            [("active", "=", True),
+             ("code", "=", "outgoing"),
+             ("company_id", "=", self.env.company.id)],
             limit=1,
         )
 
