@@ -121,7 +121,7 @@ class StockDeliveryNoteLine(models.Model):
             self.name = name
 
             product_uom_domain = [
-                ("category_id", "=", self.product_id.uom_id.category_id.id)
+                ("category_id", "=", self.product_id.category_id.id)
             ]
 
         else:
