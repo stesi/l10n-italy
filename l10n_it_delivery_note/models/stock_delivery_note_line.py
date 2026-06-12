@@ -117,17 +117,7 @@ class StockDeliveryNoteLine(models.Model):
             name = self.product_id.name
             if self.product_id.description_sale:
                 name += "\n" + self.product_id.description_sale
-
             self.name = name
-
-            product_uom_domain = [
-                ("category_id", "=", self.product_id.category_id.id)
-            ]
-
-        else:
-            product_uom_domain = []
-
-        return {"domain": {"product_uom_id": product_uom_domain}}
 
     @api.model
     def _prepare_detail_lines(self, moves):
