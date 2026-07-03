@@ -7,7 +7,7 @@
 
 {
     "name": "ITA - Inversione contabile",
-    "version": "19.0.0.0.0",
+    "version": "19.0.0.0.1",
     "category": "Localization/Italy",
     "summary": "Inversione contabile",
     "author": "Odoo Italia Network, Odoo Community Association (OCA)",
