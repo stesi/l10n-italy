@@ -5,11 +5,12 @@
 
 from datetime import date
 
-from odoo.fields import Command, first
-from odoo.tests import Form
+from odoo.fields import Command
+from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase, new_test_user
 
 
+@tagged("post_install", "-at_install")
 class Common(TransactionCase):
     @classmethod
     def setUpClass(cls):
@@ -18,57 +19,48 @@ class Common(TransactionCase):
 
         cls.asset_fixed_account = cls.env["account.account"].search(
             [
-                (
-                    "account_type",
-                    "=",
-                    "asset_fixed",
-                )
+                ("account_type", "=", "asset_fixed"),
+                ("company_ids", "in", cls.env.company.ids),
             ],
             limit=1,
         )
         cls.expense_account = cls.env["account.account"].search(
             [
-                (
-                    "account_type",
-                    "=",
-                    "expense",
-                )
+                ("account_type", "=", "expense"),
+                ("company_ids", "in", cls.env.company.ids),
             ],
             limit=1,
         )
         cls.asset_non_current_account = cls.env["account.account"].search(
             [
-                (
-                    "account_type",
-                    "=",
-                    "asset_non_current",
-                )
+                ("account_type", "=", "asset_non_current"),
+                ("company_ids", "in", cls.env.company.ids),
             ],
             limit=1,
         )
         cls.income_account = cls.env["account.account"].search(
             [
-                (
-                    "account_type",
-                    "=",
-                    "income",
-                )
+                ("account_type", "=", "income"),
+                ("company_ids", "in", cls.env.company.ids),
             ],
             limit=1,
         )
 
         cls.general_journal = cls.env["account.journal"].search(
-            [("type", "=", "general")], limit=1
+            [("type", "=", "general"), ("company_id", "=", cls.env.company.id)],
+            limit=1,
         )
         cls.purchase_journal = cls.env["account.journal"].search(
             [
                 ("type", "=", "purchase"),
+                ("company_id", "=", cls.env.company.id),
             ],
             limit=1,
         )
         cls.sale_journal = cls.env["account.journal"].search(
             [
                 ("type", "=", "sale"),
+                ("company_id", "=", cls.env.company.id),
             ],
             limit=1,
         )
@@ -184,7 +176,7 @@ class Common(TransactionCase):
                 "account_type": "asset_cash",
             }
         )
-        cls.env.user.groups_id += cls.env.ref("account.group_account_readonly")
+        cls.env.user.group_ids += cls.env.ref("account.group_account_readonly")
 
     def _create_asset(self, asset_date=None):
         asset = self.env["asset.asset"].create(
@@ -260,6 +252,7 @@ class Common(TransactionCase):
                 .search(
                     [
                         ("type", "=", "purchase"),
+                        ("company_id", "=", self.env.company.id),
                     ],
                     limit=1,
                 )
@@ -318,11 +311,11 @@ class Common(TransactionCase):
         civil_depreciation_type = self.env.ref(
             "l10n_it_asset_management.ad_type_civilistico"
         )
-        civil_depreciation = first(
-            asset.depreciation_ids.filtered(
-                lambda d: d.type_id == civil_depreciation_type
-            )
-        )
+        # `odoo.fields.first` non esiste piu' in 19.0: `[:1]` restituisce lo
+        # stesso singleton (o un recordset vuoto) mantenendo il prefetch.
+        civil_depreciation = asset.depreciation_ids.filtered(
+            lambda d: d.type_id == civil_depreciation_type
+        )[:1]
         (asset.depreciation_ids - civil_depreciation).unlink()
 
         civil_depreciation.line_ids = [
