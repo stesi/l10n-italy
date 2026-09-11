@@ -87,13 +87,6 @@ class StockDeliveryNoteCommon(TransactionCase):
     def setUp(self):
         super().setUp()
 
-        # Without demo data no chart of accounts (hence no sale journal) is
-        # installed, and the downpayment wizard cannot create its invoice.
-        if not self.env.company.chart_template:
-            self.env["account.chart.template"].try_loading(
-                "generic_coa", company=self.env.company, install_demo=False
-            )
-
         self.account_manager = mail_new_test_user(
             self.env,
             name="Adviser",

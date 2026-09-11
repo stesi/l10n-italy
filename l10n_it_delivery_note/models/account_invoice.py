@@ -27,10 +27,8 @@ class AccountInvoice(models.Model):
     delivery_note_count = fields.Integer(compute="_compute_delivery_note_count")
 
     def _compute_delivery_note_count(self):
-        # sudo: users allowed to read invoices (e.g. purchase users) are not
-        # necessarily allowed to read delivery notes, but the count is harmless
         for invoice in self:
-            invoice.delivery_note_count = len(invoice.sudo().delivery_note_ids)
+            invoice.delivery_note_count = len(invoice.delivery_note_ids)
 
     def goto_delivery_notes(self, **kwargs):
         delivery_notes = self.mapped("delivery_note_ids")
