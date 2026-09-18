@@ -26,7 +26,7 @@ class AssetJournalXslx(models.AbstractModel):
         report_data["workbook"] = workbook
         report_data["sheet"] = workbook.add_worksheet(report_name[:31])
         report_data["row_pos"] = 0
-        self._define_formats(workbook, report_data, data=data)
+        self._define_formats(workbook, report_data)
         self.set_formats(workbook, report_data)
         self.set_report_data(report_data)
 

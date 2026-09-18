@@ -9,25 +9,26 @@
         <field name="model">asset.asset</field>
         <field name="arch" type="xml">
             <search string="Assets asset">
-                <field name="name"/>
-                <field name="code"/>
-                <field name="category_id"/>
-
-                <filter
-                    string="Purchase Date"
-                    name="group_by_purchase_date"
-                    context="{'group_by':'purchase_date'}"
-                />
-                <filter
-                    string="Category"
-                    name="group_by_category_id"
-                    context="{'group_by':'category_id'}"
-                />
-                <filter
-                    string="Company"
-                    name="group_by_company_id"
-                    context="{'group_by':'company_id'}"
-                />
+                <field name="name" />
+                <field name="code" />
+                <field name="category_id" />
+                <group>
+                    <filter
+                        string="Purchase Date"
+                        name="group_by_purchase_date"
+                        context="{'group_by':'purchase_date'}"
+                    />
+                    <filter
+                        string="Category"
+                        name="group_by_category_id"
+                        context="{'group_by':'category_id'}"
+                    />
+                    <filter
+                        string="Company"
+                        name="group_by_company_id"
+                        context="{'group_by':'company_id'}"
+                    />
+                </group>
             </search>
         </field>
     </record>
@@ -37,13 +38,13 @@
         <field name="model">asset.asset</field>
         <field name="arch" type="xml">
             <list>
-                <field name="name"/>
-                <field name="code"/>
-                <field name="category_id"/>
-                <field name="purchase_date"/>
-                <field name="purchase_amount" widget="monetary"/>
-                <field name="currency_id" invisible="1"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="name" />
+                <field name="code" />
+                <field name="category_id" />
+                <field name="purchase_date" />
+                <field name="purchase_amount" widget="monetary" />
+                <field name="currency_id" invisible="1" />
+                <field name="company_id" groups="base.group_multi_company" />
             </list>
         </field>
     </record>
@@ -62,7 +63,7 @@
                         invisible="state == 'totally_depreciated'"
                         class="oe_highlight"
                     />
-                    <field name="state" widget="statusbar" readonly="1"/>
+                    <field name="state" widget="statusbar" readonly="1" />
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
@@ -70,8 +71,8 @@
                     </div>
                     <div class="oe_title">
                         <h1>
-                            <field name="name" placeholder="Asset Name"/>
-                            <field name="id" invisible="1"/>
+                            <field name="name" placeholder="Asset Name" />
+                            <field name="id" invisible="1" />
                         </h1>
                     </div>
                     <group>
@@ -80,8 +81,8 @@
                                 name="category_id"
                                 readonly="state != 'non_depreciated'"
                             />
-                            <field name="code"/>
-                            <field name="used" readonly="state != 'non_depreciated'"/>
+                            <field name="code" />
+                            <field name="used" readonly="state != 'non_depreciated'" />
                         </group>
                         <group>
                             <field
@@ -113,10 +114,10 @@
                                 invisible="not purchase_move_id"
                                 readonly="purchase_move_id"
                             />
-                            <field name="supplier_id"/>
-                            <field name="purchase_date"/>
-                            <field name="purchase_amount"/>
-                            <field name="supplier_ref"/>
+                            <field name="supplier_id" />
+                            <field name="purchase_date" />
+                            <field name="purchase_amount" />
+                            <field name="supplier_ref" />
                         </group>
                         <group name="purchase_info" string="Sale Info">
                             <field
@@ -124,12 +125,12 @@
                                 invisible="not sale_move_id"
                                 readonly="sale_move_id"
                             />
-                            <field name="customer_id"/>
-                            <field name="sale_date"/>
-                            <field name="sale_amount"/>
-                            <field name="sold"/>
-                            <field name="dismiss_date"/>
-                            <field name="dismissed"/>
+                            <field name="customer_id" />
+                            <field name="sale_date" />
+                            <field name="sale_amount" />
+                            <field name="sold" />
+                            <field name="dismiss_date" />
+                            <field name="dismissed" />
                         </group>
                     </group>
                     <notebook>
@@ -142,26 +143,26 @@
                                     nolabel="1"
                                 >
                                     <list>
-                                        <field name="l10n_it_asset_id" invisible="1"/>
-                                        <field name="type_id"/>
-                                        <field name="mode_id"/>
-                                        <field name="pro_rata_temporis"/>
-                                        <field name="date_start"/>
-                                        <field name="percentage"/>
-                                        <field name="base_coeff"/>
-                                        <field name="base_max_amount"/>
-                                        <field name="amount_depreciable"/>
-                                        <field name="amount_depreciable_updated"/>
-                                        <field name="amount_depreciated"/>
-                                        <field name="last_depreciation_date"/>
-                                        <field name="amount_residual"/>
+                                        <field name="l10n_it_asset_id" invisible="1" />
+                                        <field name="type_id" />
+                                        <field name="mode_id" />
+                                        <field name="pro_rata_temporis" />
+                                        <field name="date_start" />
+                                        <field name="percentage" />
+                                        <field name="base_coeff" />
+                                        <field name="base_max_amount" />
+                                        <field name="amount_depreciable" />
+                                        <field name="amount_depreciable_updated" />
+                                        <field name="amount_depreciated" />
+                                        <field name="last_depreciation_date" />
+                                        <field name="amount_residual" />
                                         <field
                                             name="state"
                                             invisible="1"
                                             force_save="1"
                                         />
-                                        <field name="currency_id" invisible="1"/>
-                                        <field name="company_id" invisible="1"/>
+                                        <field name="currency_id" invisible="1" />
+                                        <field name="company_id" invisible="1" />
                                     </list>
                                 </field>
                             </group>
@@ -173,12 +174,12 @@
                                 nolabel="1"
                             >
                                 <list>
-                                    <field name="l10n_it_asset_id"/>
-                                    <field name="dep_line_id"/>
-                                    <field name="relation_type"/>
-                                    <field name="move_id"/>
-                                    <field name="move_type"/>
-                                    <field name="move_line_id"/>
+                                    <field name="l10n_it_asset_id" />
+                                    <field name="dep_line_id" />
+                                    <field name="relation_type" />
+                                    <field name="move_id" />
+                                    <field name="move_type" />
+                                    <field name="move_line_id" />
                                     <button
                                         name="button_unlink"
                                         type="object"
@@ -190,15 +191,16 @@
                         </page>
                     </notebook>
                 </sheet>
-                <chatter/>
+                <chatter />
             </form>
         </field>
     </record>
 
     <record id="action_asset" model="ir.actions.act_window">
         <field name="name">Assets</field>
+        <field name="path">assets</field>
         <field name="res_model">asset.asset</field>
-        <field name="view_id" ref="asset_tree_view"/>
+        <field name="view_id" ref="asset_tree_view" />
     </record>
 
     <menuitem

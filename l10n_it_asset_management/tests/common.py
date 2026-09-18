@@ -15,52 +15,74 @@ class Common(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.partner_demo = cls.env["res.partner"].create(
+            {
+                "name": "Marc Demo",
+                "company_name": "YourCompany",
+                "street": "3575  Buena Vista Avenue",
+                "city": "Eugene",
+                "state_id": cls.env.ref("base.state_us_32").id,
+                "zip": "97401",
+                "email": "mark.brown23@example.com",
+                "phone": "(441)-695-2334",
+            }
+        )
+
         cls.data_account_type_current_assets = "asset_current"
 
         cls.asset_fixed_account = cls.env["account.account"].search(
             [
-                ("account_type", "=", "asset_fixed"),
-                ("company_ids", "in", cls.env.company.ids),
+                (
+                    "account_type",
+                    "=",
+                    "asset_fixed",
+                )
             ],
             limit=1,
         )
         cls.expense_account = cls.env["account.account"].search(
             [
-                ("account_type", "=", "expense"),
-                ("company_ids", "in", cls.env.company.ids),
+                (
+                    "account_type",
+                    "=",
+                    "expense",
+                )
             ],
             limit=1,
         )
         cls.asset_non_current_account = cls.env["account.account"].search(
             [
-                ("account_type", "=", "asset_non_current"),
-                ("company_ids", "in", cls.env.company.ids),
+                (
+                    "account_type",
+                    "=",
+                    "asset_non_current",
+                )
             ],
             limit=1,
         )
         cls.income_account = cls.env["account.account"].search(
             [
-                ("account_type", "=", "income"),
-                ("company_ids", "in", cls.env.company.ids),
+                (
+                    "account_type",
+                    "=",
+                    "income",
+                )
             ],
             limit=1,
         )
 
         cls.general_journal = cls.env["account.journal"].search(
-            [("type", "=", "general"), ("company_id", "=", cls.env.company.id)],
-            limit=1,
+            [("type", "=", "general")], limit=1
         )
         cls.purchase_journal = cls.env["account.journal"].search(
             [
                 ("type", "=", "purchase"),
-                ("company_id", "=", cls.env.company.id),
             ],
             limit=1,
         )
         cls.sale_journal = cls.env["account.journal"].search(
             [
                 ("type", "=", "sale"),
-                ("company_id", "=", cls.env.company.id),
             ],
             limit=1,
         )
@@ -69,7 +91,7 @@ class Common(TransactionCase):
             "user",
             groups="base.group_multi_company,account.group_account_manager",
             company_id=cls.env.ref("base.main_company").id,
-            company_ids=[(6, 0, [cls.env.ref("base.main_company").id])],
+            company_ids=[Command.set(cls.env.ref("base.main_company").ids)],
         )
         groups = ",".join(
             [
@@ -83,7 +105,7 @@ class Common(TransactionCase):
             "user_account",
             groups=groups,
             company_id=cls.env.ref("base.main_company").id,
-            company_ids=[(6, 0, [cls.env.ref("base.main_company").id])],
+            company_ids=[Command.set(cls.env.ref("base.main_company").ids)],
         )
         cls.civilistico_asset_dep_type = cls.env.ref(
             "l10n_it_asset_management.ad_type_civilistico"
@@ -247,12 +269,11 @@ class Common(TransactionCase):
             {
                 "move_type": "in_invoice",
                 "invoice_date": invoice_date,
-                "partner_id": self.env.ref("base.partner_demo").id,
+                "partner_id": self.partner_demo.id,
                 "journal_id": self.env["account.journal"]
                 .search(
                     [
                         ("type", "=", "purchase"),
-                        ("company_id", "=", self.env.company.id),
                     ],
                     limit=1,
                 )
@@ -273,7 +294,7 @@ class Common(TransactionCase):
             {
                 "move_type": "out_invoice",
                 "invoice_date": invoice_date,
-                "partner_id": self.env.ref("base.partner_demo").id,
+                "partner_id": self.partner_demo.id,
                 "journal_id": self.sale_journal.id,
                 "invoice_line_ids": [
                     Command.create(
@@ -311,11 +332,10 @@ class Common(TransactionCase):
         civil_depreciation_type = self.env.ref(
             "l10n_it_asset_management.ad_type_civilistico"
         )
-        # `odoo.fields.first` non esiste piu' in 19.0: `[:1]` restituisce lo
-        # stesso singleton (o un recordset vuoto) mantenendo il prefetch.
-        civil_depreciation = asset.depreciation_ids.filtered(
+        civil_depreciations = asset.depreciation_ids.filtered(
             lambda d: d.type_id == civil_depreciation_type
-        )[:1]
+        )
+        civil_depreciation = next(iter(civil_depreciations), civil_depreciations)
         (asset.depreciation_ids - civil_depreciation).unlink()
 
         civil_depreciation.line_ids = [
@@ -347,7 +367,7 @@ class Common(TransactionCase):
         fiscal_years_values = list()
         for fiscal_year in fiscal_years:
             fiscal_year_values = {
-                "name": "Fiscal Year %d" % fiscal_year,
+                "name": self.env._("Fiscal Year %d", fiscal_year),
                 "date_from": date(fiscal_year, 1, 1),
                 "date_to": date(fiscal_year, 12, 31),
             }
