@@ -5,7 +5,7 @@
 
 {
     "name": "ITA - Gestione Cespiti",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.0",
     "category": "Localization/Italy",
     "summary": "Gestione Cespiti",
     "author": "Openforce, Odoo Community Association (OCA)",
@@ -14,7 +14,7 @@
     "depends": [
         "account",
         "account_financial_report",
-        "account_fiscal_year_closing",
+        "account_fiscal_year",
         "mail",
     ],
     "data": [

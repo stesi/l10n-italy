@@ -6,11 +6,10 @@
 from datetime import date
 
 from odoo.fields import Command
-from odoo.tests import Form, tagged
+from odoo.tests import Form
 from odoo.tests.common import TransactionCase, new_test_user
 
 
-@tagged("post_install", "-at_install")
 class Common(TransactionCase):
     @classmethod
     def setUpClass(cls):
