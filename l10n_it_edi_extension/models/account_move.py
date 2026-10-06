@@ -55,20 +55,6 @@ class AccountMoveInherit(models.Model):
         help="Possible total amount rounding on the document (negative sign allowed)",
         copy=False,
     )
-    l10n_it_edi_has_withholding = fields.Boolean(
-        string="Has Withholding Tax",
-        readonly=True,
-        copy=False,
-        help="Whether DatiGeneraliDocumento/DatiRitenuta is present on the "
-        "e-invoice XML (ritenuta d'acconto). Used to skip the amount-"
-        "consistency check below: Odoo's own amount_tax/amount_total NET "
-        "the withholding's negative tax line (the amount actually due once "
-        "the client withholds it), while l10n_it_edi_amount_tax/_total are "
-        "summed straight from DatiRiepilogo, which FatturaPA defines as the "
-        "gross VAT summary BEFORE any withholding deduction -- the two are "
-        "different figures by design whenever ritenuta applies, not a "
-        "data-entry mistake.",
-    )
     l10n_edi_it_art73 = fields.Boolean(
         string="Art. 73",
         readonly=True,
@@ -187,7 +173,6 @@ class AccountMoveInherit(models.Model):
         "l10n_it_edi_amount_untaxed",
         "l10n_it_edi_amount_tax",
         "l10n_it_edi_rounding",
-        "l10n_it_edi_has_withholding",
     )
     def _compute_l10n_it_edi_validation_message(self):
         self.l10n_it_edi_validation_message = ""
@@ -196,7 +181,6 @@ class AccountMoveInherit(models.Model):
             lambda inv: inv._l10n_it_edi_is_to_validate()
             and inv.state in ["draft", "posted"]
             and inv.l10n_it_edi_attachment_file
-            and not inv.l10n_it_edi_has_withholding
         )
         for invoice in invoices_to_check:
             error_messages = list()
@@ -339,9 +323,6 @@ class AccountMoveInherit(models.Model):
 
         if rounding := get_float(body_tree, ".//DatiGeneraliDocumento/Arrotondamento"):
             self.l10n_it_edi_rounding = rounding
-
-        if body_tree.xpath(".//DatiGeneraliDocumento/DatiRitenuta"):
-            self.l10n_it_edi_has_withholding = True
 
         if get_text(body_tree, "//DatiGeneraliDocumento/Art73"):
             self.l10n_edi_it_art73 = True
