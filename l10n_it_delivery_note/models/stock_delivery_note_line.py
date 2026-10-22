@@ -33,7 +33,7 @@ class StockDeliveryNoteLine(models.Model):
         return self.env.ref("uom.product_uom_unit", raise_if_not_found=False)
 
     delivery_note_id = fields.Many2one(
-        "stock.delivery.note", string="Delivery Note", required=True, ondelete="cascade"
+        "stock.delivery.note", required=True, ondelete="cascade"
     )
     company_id = fields.Many2one(
         "res.company",
@@ -47,7 +47,7 @@ class StockDeliveryNoteLine(models.Model):
     display_type = fields.Selection(
         LINE_DISPLAY_TYPES, string="Line type", default=False
     )
-    product_id = fields.Many2one("product.product", string="Product")
+    product_id = fields.Many2one("product.product")
     product_description = fields.Text(related="product_id.description_sale")
     product_qty = fields.Float(
         string="Quantity", digits="Product Unit of Measure", default=1.0
@@ -58,7 +58,6 @@ class StockDeliveryNoteLine(models.Model):
     price_unit = fields.Float(string="Unit price", digits="Product Price")
     currency_id = fields.Many2one(
         "res.currency",
-        string="Currency",
         required=True,
         default=lambda self: self._default_currency(),
     )

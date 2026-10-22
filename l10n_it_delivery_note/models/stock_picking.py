@@ -6,6 +6,8 @@
 # @author: Matteo Bilotta <mbilotta@linkeurope.it>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from typing import ClassVar
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -17,11 +19,12 @@ CANCEL_MOVE_STATE = "cancel"
 
 class StockPicking(models.Model):
     _name = "stock.picking"
-    _inherit = ["stock.picking", "shipping.information.updater.mixin"]
+    _inherit: ClassVar[list[str]] = [
+        "stock.picking",
+        "shipping.information.updater.mixin",
+    ]
 
-    delivery_note_id = fields.Many2one(
-        "stock.delivery.note", string="Delivery Note", copy=False
-    )
+    delivery_note_id = fields.Many2one("stock.delivery.note", copy=False)
     delivery_note_sequence_id = fields.Many2one(
         "ir.sequence",
         string="Delivery Note Sequence",
@@ -351,7 +354,7 @@ class StockPicking(models.Model):
     def update_delivery_note_fields(self, vals):
         note_fields = self._delivery_note_fields
 
-        if any(key in note_fields for key in vals.keys()):
+        if any(key in note_fields for key in vals):
             delivery_note_vals = {
                 note_fields[key].related.split(".")[1]: value
                 for key, value in vals.items()
