@@ -9,7 +9,6 @@ class AccountTaxRegistry(models.Model):
     name = fields.Char(required=True)
     company_id = fields.Many2one(
         "res.company",
-        "Company",
         required=True,
         default=lambda self: self.env.company,
     )

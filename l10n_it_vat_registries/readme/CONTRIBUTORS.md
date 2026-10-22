@@ -2,3 +2,4 @@
 - Sergio Corato \<<sergiocorato@gmail.com>\>
 - Elena Carlesso \<<ecarlesso@linkgroup.it>\>
 - Alex Comba \<<alex.comba@agilebg.com>\>
+- Gabriele Portente \<<portente.g@stesi.consulting>\>

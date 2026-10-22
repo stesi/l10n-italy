@@ -1,6 +1,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 import logging
+from typing import ClassVar
 
 from odoo import models
 from odoo.tools.misc import formatLang
@@ -15,7 +16,7 @@ _logger = logging.getLogger(__name__)
 
 class ReportRegistroIvaXlsx(models.AbstractModel):
     _name = "report.l10n_it_vat_registries.report_registro_iva_xlsx"
-    _inherit = [
+    _inherit: ClassVar[list[str]] = [
         "report.report_xlsx.abstract",
         "report.l10n_it_vat_registries.report_registro_iva",
     ]
@@ -141,7 +142,7 @@ class ReportRegistroIvaXlsx(models.AbstractModel):
         ws.freeze_panes(row_pos, 0)
 
         for move in objects:
-            inv_taxes, used_taxes = self._get_tax_lines(move, data["form"])
+            inv_taxes, _used_taxes = self._get_tax_lines(move, data["form"])
 
             for line in inv_taxes:
                 row_pos = self._write_line(

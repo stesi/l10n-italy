@@ -99,6 +99,7 @@ class TestRegistry(TransactionCase):
             }
         )
         wizard.on_change_tax_registry_id()
+        wizard.year_footer = "2099"
         res = wizard.print_registro()
 
         report_name = "l10n_it_vat_registries.report_registro_iva"
@@ -111,6 +112,9 @@ class TestRegistry(TransactionCase):
         html = report._render_qweb_html(report_name, data["ids"], data)
 
         self.assertTrue(b"Tax 10.0" in html[0])
+        # The title and the fiscal year reach the header and footer of the layout
+        self.assertIn(b">Sales</h3>", html[0])
+        self.assertIn(b"2099", html[0])
 
         # XLSX
         res = wizard.print_registro_xlsx()
@@ -136,7 +140,7 @@ class TestRegistry(TransactionCase):
 
         bindings = self.env["ir.actions.actions"].get_bindings("account.move")
         report_actions = bindings.get("report")
-        report_ids = map(lambda report_action: report_action.get("id"), report_actions)
+        report_ids = [report_action.get("id") for report_action in report_actions]
 
         self.assertNotIn(report_id, report_ids)
 
