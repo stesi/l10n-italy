@@ -101,6 +101,7 @@ Contributors
   - Simone Rubino <simone.rubino@aion-tech.it>
 
 - Nextev Srl <odoo@nextev.it>
+- Gabriele Portente <portente.g@stesi.consulting>
 
 Base icon made by `surang <https://www.flaticon.com/authors/surang>`__
 from `www.flaticon.com <http://www.flaticon.com>`__.

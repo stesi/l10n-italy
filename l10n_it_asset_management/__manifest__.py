@@ -5,7 +5,7 @@
 
 {
     "name": "ITA - Gestione Cespiti",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Localization/Italy",
     "summary": "Gestione Cespiti",
     "author": "Openforce, Odoo Community Association (OCA)",
@@ -19,8 +19,7 @@
     ],
     "data": [
         "security/res_groups.xml",
-        "security/ir.model.access.csv",
-        "security/rules.xml",
+        "security/ir.access.csv",
         "data/ir_cron.xml",
         "data/asset_data.xml",
         "report/layout.xml",

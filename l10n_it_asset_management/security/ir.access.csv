@@ -1,0 +1,41 @@
+id,name,model_id,group_id/id,operation,domain
+asset_user,asset_user,asset.asset,l10n_it_asset_management.group_asset_user,crud,
+asset_multicompany_rule,Asset multi company rule,asset.asset,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_accounting_info_user,asset_accounting_info_user,asset.accounting.info,l10n_it_asset_management.group_asset_user,crud,
+asset_accounting_info_multicompany_rule,Asset accounting info multi company rule,asset.accounting.info,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_category_user,asset_category_user,asset.category,l10n_it_asset_management.group_asset_user,crud,
+asset_category_multicompany_rule,Asset category multi company rule,asset.category,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_category_depreciation_type_user,asset_category_depreciation_type_user,asset.category.depreciation.type,l10n_it_asset_management.group_asset_user,crud,
+asset_category_dep_type_multicompany_rule,Asset category dep type multi company rule,asset.category.depreciation.type,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_depreciation_user,asset_depreciation_user,asset.depreciation,l10n_it_asset_management.group_asset_user,crud,
+asset_dep_multicompany_rule,Asset depreciation multi company rule,asset.depreciation,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_depreciation_line_user,asset_depreciation_line_user,asset.depreciation.line,l10n_it_asset_management.group_asset_user,crud,
+asset_dep_line_multicompany_rule,Asset depreciation line multi company rule,asset.depreciation.line,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_depreciation_line_type_user,asset_depreciation_line_type_user,asset.depreciation.line.type,l10n_it_asset_management.group_asset_user,crud,
+asset_dep_line_type_multicompany_rule,Asset depreciation line type multi company rule,asset.depreciation.line.type,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_depreciation_mode_user,asset_depreciation_mode_user,asset.depreciation.mode,l10n_it_asset_management.group_asset_user,crud,
+asset_dep_mode_multicompany_rule,Asset depreciation mode multi company rule,asset.depreciation.mode,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_depreciation_mode_line_user,asset_depreciation_mode_line_user,asset.depreciation.mode.line,l10n_it_asset_management.group_asset_user,crud,
+asset_dep_mode_line_multicompany_rule,Asset depreciation mode line multi company rule,asset.depreciation.mode.line,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_depreciation_type_user,asset_depreciation_type_user,asset.depreciation.type,l10n_it_asset_management.group_asset_user,crud,
+asset_dep_type_multicompany_rule,Asset depreciation type multi company rule,asset.depreciation.type,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_tag_user,asset_tag_user,asset.tag,l10n_it_asset_management.group_asset_user,crud,
+asset_tag_multicompany_rule,Asset tag multi company rule,asset.tag,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+asset_generate_depreciation_user,asset_generate_depreciation_user,wizard.asset.generate.depreciation,l10n_it_asset_management.group_asset_user,crud,
+asset_journal_report,asset_journal_report,wizard.asset.journal.report,l10n_it_asset_management.group_asset_user,crud,
+asset_previsional_report,asset_previsional_report,wizard.asset.previsional.report,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_journal,asset_report_asset_journal,report_asset_journal,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_journal_category,asset_report_asset_journal_category,report_asset_journal_category,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_journal_asset,asset_report_asset_journal_asset,report_asset_journal_asset,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_journal_depreciation,asset_report_asset_journal_depreciation,report_asset_journal_depreciation,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_journal_depreciation_line_year,asset_report_asset_journal_depreciation_line_year,report_asset_journal_depreciation_line_year,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_journal_accounting_doc,asset_report_asset_journal_accounting_doc,report_asset_journal_accounting_doc,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_journal_totals,asset_report_asset_journal_totals,report_asset_journal_totals,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_previsional,asset_report_asset_previsional,report_asset_previsional,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_previsional_category,asset_report_asset_previsional_category,report_asset_previsional_category,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_previsional_asset,asset_report_asset_previsional_asset,report_asset_previsional_asset,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_previsional_depreciation,asset_report_asset_previsional_depreciation,report_asset_previsional_depreciation,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_previsional_depreciation_line_year,asset_report_asset_previsional_depreciation_line_year,report_asset_previsional_depreciation_line_year,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_previsional_accounting_doc,asset_report_asset_previsional_accounting_doc,report_asset_previsional_accounting_doc,l10n_it_asset_management.group_asset_user,crud,
+asset_report_asset_previsional_totals,asset_report_asset_previsional_totals,report_asset_previsional_totals,l10n_it_asset_management.group_asset_user,crud,
+asset_wizard_account_move_manage_asset,asset_wizard_account_move_manage_asset,wizard.account.move.manage.asset,l10n_it_asset_management.group_asset_user,crud,

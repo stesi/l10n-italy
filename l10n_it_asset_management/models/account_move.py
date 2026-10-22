@@ -95,6 +95,8 @@ class AccountMove(models.Model):
 
     def open_wizard_manage_asset(self):
         self.ensure_one()
+        # Reading the asset lines of an inaccessible model returns nothing, check first
+        self.env["asset.accounting.info"].check_access("read")
         # do not use invoice_line_ids as it will ignore possible extra lines for not
         # deductible VAT
         lines = self.line_ids.filtered(lambda line: not line.asset_accounting_info_ids)

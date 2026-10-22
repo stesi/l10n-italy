@@ -14,10 +14,11 @@ class Common(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        company_domain = [("company_ids", "in", cls.env.company.ids)]
+        journal_domain = [("company_id", "=", cls.env.company.id)]
         cls.partner_demo = cls.env["res.partner"].create(
             {
                 "name": "Marc Demo",
-                "company_name": "YourCompany",
                 "street": "3575  Buena Vista Avenue",
                 "city": "Eugene",
                 "state_id": cls.env.ref("base.state_us_32").id,
@@ -30,7 +31,8 @@ class Common(TransactionCase):
         cls.data_account_type_current_assets = "asset_current"
 
         cls.asset_fixed_account = cls.env["account.account"].search(
-            [
+            company_domain
+            + [
                 (
                     "account_type",
                     "=",
@@ -40,7 +42,8 @@ class Common(TransactionCase):
             limit=1,
         )
         cls.expense_account = cls.env["account.account"].search(
-            [
+            company_domain
+            + [
                 (
                     "account_type",
                     "=",
@@ -50,7 +53,8 @@ class Common(TransactionCase):
             limit=1,
         )
         cls.asset_non_current_account = cls.env["account.account"].search(
-            [
+            company_domain
+            + [
                 (
                     "account_type",
                     "=",
@@ -60,7 +64,8 @@ class Common(TransactionCase):
             limit=1,
         )
         cls.income_account = cls.env["account.account"].search(
-            [
+            company_domain
+            + [
                 (
                     "account_type",
                     "=",
@@ -71,19 +76,13 @@ class Common(TransactionCase):
         )
 
         cls.general_journal = cls.env["account.journal"].search(
-            [("type", "=", "general")], limit=1
+            journal_domain + [("type", "=", "general")], limit=1
         )
         cls.purchase_journal = cls.env["account.journal"].search(
-            [
-                ("type", "=", "purchase"),
-            ],
-            limit=1,
+            journal_domain + [("type", "=", "purchase")], limit=1
         )
         cls.sale_journal = cls.env["account.journal"].search(
-            [
-                ("type", "=", "sale"),
-            ],
-            limit=1,
+            journal_domain + [("type", "=", "sale")], limit=1
         )
         cls.user = new_test_user(
             cls.env,
@@ -269,14 +268,7 @@ class Common(TransactionCase):
                 "move_type": "in_invoice",
                 "invoice_date": invoice_date,
                 "partner_id": self.partner_demo.id,
-                "journal_id": self.env["account.journal"]
-                .search(
-                    [
-                        ("type", "=", "purchase"),
-                    ],
-                    limit=1,
-                )
-                .id,
+                "journal_id": self.purchase_journal.id,
                 "invoice_line_ids": [
                     Command.create(
                         invoice_line_vals,

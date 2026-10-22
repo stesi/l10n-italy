@@ -56,14 +56,7 @@ class TestAssets(Common):
             {
                 "move_type": "out_invoice",
                 "partner_id": self.partner_demo.id,
-                "journal_id": self.env["account.journal"]
-                .search(
-                    [
-                        ("type", "=", "sale"),
-                    ],
-                    limit=1,
-                )
-                .id,
+                "journal_id": self.sale_journal.id,
                 "invoice_line_ids": [
                     Command.create(
                         {
@@ -162,14 +155,7 @@ class TestAssets(Common):
             {
                 "move_type": "out_invoice",
                 "partner_id": self.partner_demo.id,
-                "journal_id": self.env["account.journal"]
-                .search(
-                    [
-                        ("type", "=", "sale"),
-                    ],
-                    limit=1,
-                )
-                .id,
+                "journal_id": self.sale_journal.id,
                 "invoice_line_ids": [
                     Command.create(
                         {
@@ -783,8 +769,8 @@ class TestAssets(Common):
         forbidden_user = self.env["res.users"].create(
             {
                 "partner_id": self.partner_demo.id,
-                "login": "demo",
-                "password": "demo",
+                "login": "asset_forbidden_user",
+                "password": "asset_forbidden_user",
             }
         )
         forbidden_user.group_ids -= (
