@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 ==========================
 ITA - Inversione contabile
 ==========================
@@ -13,42 +17,52 @@ ITA - Inversione contabile
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fl10n--italy-lightgray.png?logo=github
-    :target: https://github.com/OCA/l10n-italy/tree/16.0/l10n_it_reverse_charge
+    :target: https://github.com/OCA/l10n-italy/tree/20.0/l10n_it_reverse_charge
     :alt: OCA/l10n-italy
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/l10n-italy-16-0/l10n-italy-16-0-l10n_it_reverse_charge
+    :target: https://translation.odoo-community.org/projects/l10n-italy-20-0/l10n-italy-20-0-l10n_it_reverse_charge
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-italy&target_branch=16.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/l10n-italy&target_branch=20.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
 **Italiano**
 
-Modulo per gestire l'inversione contabile (reverse charge) nelle fatture fornitore.
+Modulo per gestire l'inversione contabile (reverse charge) nelle fatture
+fornitore.
 
-Il modulo permette di automatizzare le registrazioni contabili derivate dalle fatture fornitori intra UE ed extra UE mediante l'inversione contabile IVA.
-Inoltre è automatizzata la procedura di annullamento e riapertura della fattura fornitore.
+Il modulo permette di automatizzare le registrazioni contabili derivate
+dalle fatture fornitori intra UE ed extra UE mediante l'inversione
+contabile IVA. Inoltre è automatizzata la procedura di annullamento e
+riapertura della fattura fornitore.
 
-È inoltre possibile utilizzare la modalità "con autofattura fornitore aggiuntiva".
-Questa modalità è usata tipicamente per i fornitori extra UE per mostrare, nel registro IVA acquisti, una fattura intestata alla propria azienda (autofattura passiva).
-L'autofattura passiva verrà poi totalmente riconciliata con l'autofattura attiva, anch'essa intestata alla propria azienda.
+È inoltre possibile utilizzare la modalità "con autofattura fornitore
+aggiuntiva". Questa modalità è usata tipicamente per i fornitori extra
+UE per mostrare, nel registro IVA acquisti, una fattura intestata alla
+propria azienda (autofattura passiva). L'autofattura passiva verrà poi
+totalmente riconciliata con l'autofattura attiva, anch'essa intestata
+alla propria azienda.
 
 **English**
 
 Module to handle reverse charge IVA in vendor bills.
 
-The module allows you to automate the accounting entries derived from invoices of intra-EU and extra-EU suppliers through the VAT reverse charge.
-Furthermore, the vendor bill cancellation and reopening procedure is automated.
+The module allows you to automate the accounting entries derived from
+invoices of intra-EU and extra-EU suppliers through the VAT reverse
+charge. Furthermore, the vendor bill cancellation and reopening
+procedure is automated.
 
 It is also possible to use the "additional vendor self billing" mode.
-This mode is typically used for non-EU suppliers to show, in the purchases VAT journal, a vendor bill addressed to your own company (self-bill).
-The self-bill will then be completely reconciled with the self-invoice, which is also addressed to your own company.
+This mode is typically used for non-EU suppliers to show, in the
+purchases VAT journal, a vendor bill addressed to your own company
+(self-bill). The self-bill will then be completely reconciled with the
+self-invoice, which is also addressed to your own company.
 
 **Table of contents**
 
@@ -62,141 +76,124 @@ Configuration
 
 Creare l'imposta **22% intra UE** - Vendite:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_v_i_ue.png
-   :alt: 22% intra UE - Vendite
-   :width: 600 px
+|22% intra UE - Vendite|
 
 Creare l'imposta **22% intra UE** - Acquisti:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_a_i_ue.png
-  :alt: 22% intra UE - Acquisti
-  :width: 600 px
+|22% intra UE - Acquisti|
 
 Creare l'imposta **22% extra UE** - Vendite:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_v_e_ue.png
-   :alt: 22% extra UE - Vendite
-   :width: 600 px
+|22% extra UE - Vendite|
 
 Creare l'imposta **22% extra UE** - Acquisti:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_a_e_ue.png
-  :alt: 22% extra UE - Acquisti
-  :width: 600 px
+|22% extra UE - Acquisti|
 
 Creare il conto 'Transitorio autofatturazione':
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/temp_account_auto_inv.png
-  :alt: conto transitorio Autofattura
-  :width: 600 px
+|conto transitorio Autofattura|
 
 Creare il registro 'Riconciliazione RC' di tipo Varie.
 
 Modificare il tipo inversione contabile **Intra-UE (autofattura)**:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/rc_selfinvoice.png
-  :alt: inversione contabile con Autofattura
-  :width: 600 px
+|inversione contabile con Autofattura|
 
 Il registro autofattura deve essere di tipo 'Vendita'.
 
 Modificare il tipo inversione contabile **Extra-UE (autofattura)**:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/rc_selfinvoice_extra.png
-  :alt: inversione contabile con Autofattura
-  :width: 600 px
+|image1|
 
 Il 'Registro autofattura passiva' deve essere di tipo 'Acquisto'.
 
-
 Nella posizione fiscale, impostare il tipo inversione contabile:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/fiscal_pos_intra.png
-  :alt: Impostazione posizioni fiscali Intra CEE
-  :width: 600 px
+|Impostazione posizioni fiscali Intra CEE|
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/fiscal_pos_extra.png
-  :alt: Impostazione posizioni fiscali Extra CEE
-  :width: 600 px
+|Impostazione posizioni fiscali Extra CEE|
 
-La posizione fiscale deve essere salvata sui contatti dei fornitori nel campo 'Posizione fiscale'
+La posizione fiscale deve essere salvata sui contatti dei fornitori nel
+campo 'Posizione fiscale'
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/partner_fiscal_pos.png
-  :alt: Impostazione posizioni fiscali Extra CEE
-  :width: 600 px
+|image2|
 
 **English**
 
 Create the tax **22% intra EU** - Sale:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_v_i_ue.png
-   :alt: 22% intra UE - Sale
-   :width: 600 px
+|22% intra UE - Sale|
 
 Create the tax **22% intra EU** - Purchase:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_a_i_ue.png
-  :alt: 22% intra UE - Purchase
-  :width: 600 px
+|22% intra UE - Purchase|
 
 Create the tax **22% extra EU** - Sale:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_v_e_ue.png
-   :alt: 22% extra UE - Sale
-   :width: 600 px
+|22% extra UE - Sale|
 
 Create the tax **22% extra EU** - Purchase:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/tax_22_a_e_ue.png
-  :alt: 22% extra UE - Purchase
-  :width: 600 px
+|22% extra UE - Purchase|
 
 Create the account 'Self Invoice Transitory' as follows:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/temp_account_auto_inv.png
-  :alt: Self Invoice Transitory Account
-  :width: 600 px
+|Self Invoice Transitory Account|
 
 Create the 'RC Reconciliation' Journal of type Miscellaneous.
 
 Edit the reverse charge type **Intra-EU (self-invoice)**:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/rc_selfinvoice.png
-  :alt: reverse charge with Self Invoice
-  :width: 600 px
+|reverse charge with Self Invoice|
 
 The Self Invoice journal has to be of type 'Sale'.
 
 Edit the reverse charge type **Extra-EU (self-invoice)** :
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/rc_selfinvoice_extra.png
-  :alt: reverse charge with Self Invoice
-  :width: 600 px
+|image3|
 
 The 'Supplier Self Invoice Journal' has to be of type 'Purchase'.
 
 In the fiscal position, set the reverse charge type:
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/fiscal_pos_intra.png
-  :alt: Impostazione posizioni fiscali Intra CEE
-  :width: 600 px
+|Impostazione posizioni fiscali Intra CEE|
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/fiscal_pos_extra.png
-  :alt: Impostazione posizioni fiscali Extra CEE
-  :width: 600 px
+|Impostazione posizioni fiscali Extra CEE|
 
-Fiscal position has to be saved on suppliers' contact inside 'Fiscal position' field
+Fiscal position has to be saved on suppliers' contact inside 'Fiscal
+position' field
 
-.. figure:: https://raw.githubusercontent.com/OCA/l10n-italy/16.0/l10n_it_reverse_charge/static/description/partner_fiscal_pos.png
-  :alt: Impostazione posizioni fiscali Extra CEE
-  :width: 600 px
+|image4|
+
+.. |22% intra UE - Vendite| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_v_i_ue.png
+.. |22% intra UE - Acquisti| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_a_i_ue.png
+.. |22% extra UE - Vendite| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_v_e_ue.png
+.. |22% extra UE - Acquisti| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_a_e_ue.png
+.. |conto transitorio Autofattura| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/temp_account_auto_inv.png
+.. |inversione contabile con Autofattura| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/rc_selfinvoice.png
+.. |image1| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/rc_selfinvoice_extra.png
+.. |Impostazione posizioni fiscali Intra CEE| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/fiscal_pos_intra.png
+.. |Impostazione posizioni fiscali Extra CEE| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/fiscal_pos_extra.png
+.. |image2| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/partner_fiscal_pos.png
+.. |22% intra UE - Sale| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_v_i_ue.png
+.. |22% intra UE - Purchase| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_a_i_ue.png
+.. |22% extra UE - Sale| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_v_e_ue.png
+.. |22% extra UE - Purchase| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/tax_22_a_e_ue.png
+.. |Self Invoice Transitory Account| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/temp_account_auto_inv.png
+.. |reverse charge with Self Invoice| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/rc_selfinvoice.png
+.. |image3| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/rc_selfinvoice_extra.png
+.. |image4| image:: https://raw.githubusercontent.com/OCA/l10n-italy/20.0/l10n_it_reverse_charge/static/description/partner_fiscal_pos.png
 
 Known issues / Roadmap
 ======================
 
-Only the **self-invoice** method is managed, **VAT integration** method is not managed yet.
+Only the **self-invoice** method is managed, **VAT integration** method
+is not managed yet.
 
-In test case test_intra_EU_exempt, the payment line to be reconciled is reconciled without having any reconciliation; it should be reconciled with the invoice.
+In test case test_intra_EU_exempt, the payment line to be reconciled is
+reconciled without having any reconciliation; it should be reconciled
+with the invoice.
 
 Bug Tracker
 ===========
@@ -204,7 +201,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/l10n-italy/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/l10n-italy/issues/new?body=module:%20l10n_it_reverse_charge%0Aversion:%2016.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/l10n-italy/issues/new?body=module:%20l10n_it_reverse_charge%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -212,27 +209,29 @@ Credits
 =======
 
 Authors
-~~~~~~~
+-------
 
 * Odoo Italia Network
 
 Contributors
-~~~~~~~~~~~~
-* Michele Di Croce <dicroce.m@stesi.consulting>
-* Davide Corio
-* Alex Comba <alex.comba@agilebg.com>
-* Lorenzo Battistini <lorenzo.battistini@agilebg.com
+------------
 
-* `Ooops <https://www.ooops404.com>`_:
+- Davide Corio
 
-   * Giovanni Serra <giovanni@gslab.it>
+- Alex Comba <alex.comba@agilebg.com>
 
-* `TAKOBI <https://takobi.online>`_:
+- Lorenzo Battistini <lorenzo.battistini@agilebg.com
 
-  * Simone Rubino <sir@takobi.online>
+- `Ooops <https://www.ooops404.com>`__:
+
+     - Giovanni Serra <giovanni@gslab.it>
+
+- `TAKOBI <https://takobi.online>`__:
+
+  - Simone Rubino <sir@takobi.online>
 
 Maintainers
-~~~~~~~~~~~
+-----------
 
 This module is maintained by the OCA.
 
@@ -244,6 +243,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/l10n-italy <https://github.com/OCA/l10n-italy/tree/16.0/l10n_it_reverse_charge>`_ project on GitHub.
+This module is part of the `OCA/l10n-italy <https://github.com/OCA/l10n-italy/tree/20.0/l10n_it_reverse_charge>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.
