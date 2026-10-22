@@ -50,7 +50,7 @@
         </field>
     </record>
 
-    <record model="ir.actions.act_window" id="declaration_of_intent_action">
+    <record id="declaration_of_intent_action" model="ir.actions.act_window">
         <field name="name">Declarations of intent</field>
         <field name="path">declarations-intent</field>
         <field name="res_model">l10n_it_edi_doi.declaration_of_intent</field>

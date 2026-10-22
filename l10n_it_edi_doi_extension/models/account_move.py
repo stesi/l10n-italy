@@ -71,7 +71,6 @@ class AccountMove(models.Model):
             move.l10n_it_edi_doi_use = (
                 move.l10n_it_edi_doi_id or move.country_code == "IT"
             )
-        return  # W8110
 
     def _compute_l10n_it_edi_doi_warning(self):
         """Override to show custom warning when DOI amounts don't cover
@@ -100,7 +99,6 @@ class AccountMove(models.Model):
                     covered=covered,
                     total=total,
                 )
-        return  # W8110
 
     def _compute_l10n_it_edi_doi_amount(self):
         purchase_move_ids = self.filtered(lambda x: x.doi_type == "in")
@@ -115,7 +113,6 @@ class AccountMove(models.Model):
                 lambda line, tax=tax: tax in line.tax_ids
             )
             move.l10n_it_edi_doi_amount = sum(declaration_lines.mapped("price_total"))
-        return  # W8110
 
     def _compute_l10n_it_edi_doi_id(self):
         purchase_move_ids = self.filtered(lambda x: x.doi_type == "in")
@@ -145,7 +142,6 @@ class AccountMove(models.Model):
                 doi_type="in",
             )
             move.l10n_it_edi_doi_id = declaration
-        return  # W8110
 
     def _post(self, soft=True):
         errors = []

@@ -149,7 +149,6 @@ class PurchaseOrder(models.Model):
             )
             if declaration_fiscal_position and order.l10n_it_edi_doi_id:
                 order.fiscal_position_id = declaration_fiscal_position
-        return  # W8110
 
     def _prepare_invoice(self):
         """

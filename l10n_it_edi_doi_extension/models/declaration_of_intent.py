@@ -76,8 +76,10 @@ class L10nItDeclarationOfIntent(models.Model):
             # Get all posted invoices and draft with name linked through the bridge
             # model
             posted_doi_links = declaration.move_doi_ids.filtered(
-                lambda doi: doi.move_id.state == "posted"
-                or (doi.move_id.state == "draft" and doi.move_id.name)
+                lambda doi: (
+                    doi.move_id.state == "posted"
+                    or (doi.move_id.state == "draft" and doi.move_id.name)
+                )
             )
             bridge_moves = posted_doi_links.mapped("move_id")
 
@@ -119,7 +121,6 @@ class L10nItDeclarationOfIntent(models.Model):
             declaration.not_yet_invoiced = sum(
                 relevant_orders.mapped("l10n_it_edi_doi_not_yet_invoiced")
             )
-        return  # W8110
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_linked_to_purchase_document(self):
