@@ -4,3 +4,4 @@
 - Alex Comba \<<alex.comba@agilebg.com>\>
 - Giuseppe Borruso \<<gborruso@dinamicheaziendali.it>\>
 - Nextev Srl \<<odoo@nextev.it>\>
+- Gabriele Portente \<<portente.g@stesi.consulting>\>
