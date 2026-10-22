@@ -91,12 +91,9 @@ class Common(TransactionCase):
             company_id=cls.env.ref("base.main_company").id,
             company_ids=[Command.set(cls.env.ref("base.main_company").ids)],
         )
-        groups = ",".join(
-            [
-                "base.group_multi_company",
-                "account.group_account_user",
-                "l10n_it_asset_management.group_asset_user",
-            ]
+        groups = (
+            "base.group_multi_company,account.group_account_user,"
+            "l10n_it_asset_management.group_asset_user"
         )
         cls.account_user = new_test_user(
             cls.env,
@@ -355,7 +352,7 @@ class Common(TransactionCase):
             start_date.year,
             end_date.year + 1,
         )
-        fiscal_years_values = list()
+        fiscal_years_values = []
         for fiscal_year in fiscal_years:
             fiscal_year_values = {
                 "name": self.env._("Fiscal Year %d", fiscal_year),
@@ -375,7 +372,7 @@ class Common(TransactionCase):
             report_model = "report_asset_journal"
             export_method = "export_asset_journal_report"
         else:
-            raise Exception("Report can only be 'journal' or 'previsional'")
+            raise ValueError("Report can only be 'journal' or 'previsional'")
         return export_method, report_model, wizard_model
 
     def _get_report(self, report_date, report_type):

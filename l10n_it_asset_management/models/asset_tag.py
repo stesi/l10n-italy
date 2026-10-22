@@ -17,7 +17,6 @@ class AssetTag(models.Model):
     company_id = fields.Many2one(
         "res.company",
         default=lambda self: self.get_default_company_id(),
-        string="Company",
     )
 
     name = fields.Char(required=True)

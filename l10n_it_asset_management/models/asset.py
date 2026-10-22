@@ -3,6 +3,8 @@
 # Copyright 2023 Simone Rubino - Aion Tech
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from typing import ClassVar
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.fields import Command
@@ -11,7 +13,11 @@ from odoo.fields import Command
 class Asset(models.Model):
     _name = "asset.asset"
     _description = "Assets"
-    _inherit = ["mail.thread", "mail.activity.mixin", "portal.mixin"]
+    _inherit: ClassVar[list[str]] = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "portal.mixin",
+    ]
     _order = "purchase_date desc, name asc"
 
     @api.model
@@ -25,7 +31,6 @@ class Asset(models.Model):
     category_id = fields.Many2one(
         "asset.category",
         required=True,
-        string="Category",
     )
 
     code = fields.Char(
@@ -36,17 +41,15 @@ class Asset(models.Model):
         "res.company",
         default=lambda self: self.get_default_company_id(),
         required=True,
-        string="Company",
         tracking=True,
     )
 
     currency_id = fields.Many2one(
         "res.currency",
         required=True,
-        string="Currency",
     )
 
-    customer_id = fields.Many2one("res.partner", string="Customer")
+    customer_id = fields.Many2one("res.partner")
 
     depreciation_ids = fields.One2many(
         "asset.depreciation",
@@ -69,7 +72,7 @@ class Asset(models.Model):
         tracking=True,
     )
 
-    purchase_move_id = fields.Many2one("account.move", string="Purchase Move")
+    purchase_move_id = fields.Many2one("account.move")
 
     sale_amount = fields.Monetary(
         string="Sale Value",
@@ -79,7 +82,7 @@ class Asset(models.Model):
 
     dismiss_date = fields.Date()
 
-    sale_move_id = fields.Many2one("account.move", string="Sale Move")
+    sale_move_id = fields.Many2one("account.move")
 
     sold = fields.Boolean()
     dismissed = fields.Boolean()
@@ -95,7 +98,7 @@ class Asset(models.Model):
         store=True,
     )
 
-    supplier_id = fields.Many2one("res.partner", string="Supplier")
+    supplier_id = fields.Many2one("res.partner")
 
     supplier_ref = fields.Char(string="Supplier Ref.")
 

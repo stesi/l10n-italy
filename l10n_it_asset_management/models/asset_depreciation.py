@@ -96,7 +96,7 @@ class AssetDepreciation(models.Model):
 
     date_start = fields.Date()
 
-    dismiss_move_id = fields.Many2one("account.move", string="Dismiss Move")
+    dismiss_move_id = fields.Many2one("account.move")
 
     first_dep_nr = fields.Integer(
         default=1,
@@ -120,7 +120,6 @@ class AssetDepreciation(models.Model):
     mode_id = fields.Many2one(
         "asset.depreciation.mode",
         required=True,
-        string="Mode",
     )
 
     percentage = fields.Float(string="Depreciation (%)")
@@ -153,7 +152,6 @@ class AssetDepreciation(models.Model):
         compute="_compute_depreciation_account_id",
         readonly=False,
         store=True,
-        string="Depreciation Account",
     )
     gain_account_id = fields.Many2one(
         comodel_name="account.account",
@@ -228,7 +226,7 @@ class AssetDepreciation(models.Model):
                     " line linked to it."
                 )
             )
-        if any([m.state != "draft" for m in self.mapped("dismiss_move_id")]):
+        if any(m.state != "draft" for m in self.mapped("dismiss_move_id")):
             deps = self.filtered(
                 lambda line: (
                     line.dismiss_move_id and line.dismiss_move_id.state != "draft"

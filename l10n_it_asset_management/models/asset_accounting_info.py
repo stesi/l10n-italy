@@ -37,16 +37,13 @@ class AssetAccountingInfo(models.Model):
     company_id = fields.Many2one(
         "res.company",
         readonly=True,
-        string="Company",
     )
 
     dep_line_id = fields.Many2one(
         "asset.depreciation.line", ondelete="set null", string="Depreciation Line"
     )
     move_type = fields.Selection(related="dep_line_id.move_type")
-    move_line_id = fields.Many2one(
-        "account.move.line", ondelete="cascade", string="Move Line"
-    )
+    move_line_id = fields.Many2one("account.move.line", ondelete="cascade")
     move_id = fields.Many2one(
         "account.move", related="move_line_id.move_id", string="Move"
     )

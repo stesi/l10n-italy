@@ -5,6 +5,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from collections import OrderedDict
+from typing import ClassVar
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
@@ -752,7 +753,7 @@ class ReportDepreciationLineByYear(models.TransientModel):
         return self.report_depreciation_id.depreciation_id.currency_id
 
     def generate_previsional_lines(self):
-        lines_grouped = dict()
+        lines_grouped = {}
         for line in self.filtered("needs_previsional"):
             dep = line.report_depreciation_id.depreciation_id
             if dep not in lines_grouped:
@@ -760,7 +761,7 @@ class ReportDepreciationLineByYear(models.TransientModel):
             else:
                 lines_grouped[dep] += line
 
-        ctx = dict(force_prorata=True)
+        ctx = {"force_prorata": True}
         for lines in lines_grouped.values():
             lines = lines.sorted()
             last_line = lines[-1]
@@ -889,7 +890,7 @@ class ReportDepreciationLineByYear(models.TransientModel):
             amount_in_detail = "; ".join(
                 [
                     f"{dep_type.name}: {self.format_amount(amount)}"
-                    for dep_type, amount in sorted(list(type_mapping["in"].items()))
+                    for dep_type, amount in sorted(type_mapping["in"].items())
                 ]
             )
             has_amount_detail = True
@@ -897,7 +898,7 @@ class ReportDepreciationLineByYear(models.TransientModel):
             amount_out_detail = "; ".join(
                 [
                     f"{dep_type.name}: {self.format_amount(amount)}"
-                    for dep_type, amount in sorted(list(type_mapping["out"].items()))
+                    for dep_type, amount in sorted(type_mapping["out"].items())
                 ]
             )
             has_amount_detail = True
@@ -961,7 +962,7 @@ class ReportTotals(models.TransientModel):
     _name = "report_asset_previsional_totals"
     _description = "Report Asset Previsional Totals"
     _inherit = "report.account_financial_report.abstract_report"
-    _total_fnames = [
+    _total_fnames: ClassVar[list[str]] = [
         "amount_depreciable_updated",
         "amount_depreciated",
         "amount_depreciation_fund_curr_year",

@@ -80,7 +80,7 @@ class AssetDepreciationLine(models.Model):
         string="Force Dep. Num",
     )
 
-    move_id = fields.Many2one("account.move", string="Move")
+    move_id = fields.Many2one("account.move")
 
     move_type = fields.Selection(
         [
@@ -146,7 +146,7 @@ class AssetDepreciationLine(models.Model):
         at_uninstall=False,
     )
     def _unlink_except_open_move(self):
-        if any([m.state != "draft" for m in self.mapped("move_id")]):
+        if any(m.state != "draft" for m in self.mapped("move_id")):
             lines = self.filtered(
                 lambda line: line.move_id and line.move_id.state != "draft"
             )
@@ -231,9 +231,7 @@ class AssetDepreciationLine(models.Model):
     def get_balances_grouped(self):
         """Groups balances of line in `self` by line.move_type, adding all
         possible type to ensure values are computed always."""
-        balances_grouped = {
-            x: 0 for x in dict(self._fields["move_type"].selection).keys()
-        }
+        balances_grouped = {x: 0 for x in dict(self._fields["move_type"].selection)}
         for line in self:
             balances_grouped[line.move_type] += line.balance
         return balances_grouped
@@ -292,23 +290,21 @@ class AssetDepreciationLine(models.Model):
 
         first_line = lines[0]
 
-        if dep.force_first_dep_nr and dep.first_dep_nr:
-            if first_line.depreciation_nr != dep.first_dep_nr:
-                return True
+        if (
+            dep.force_first_dep_nr
+            and dep.first_dep_nr
+            and first_line.depreciation_nr != dep.first_dep_nr
+        ):
+            return True
 
-        if not dep.force_first_dep_nr:
-            if first_line.depreciation_nr != 1:
-                return True
+        if not dep.force_first_dep_nr and first_line.depreciation_nr != 1:
+            return True
 
         nrs = tuple(lines.mapped("depreciation_nr") or [0])
         if min(nrs) <= 0:
             return True
 
-        expected_nrs = tuple([x for x in range(min(nrs), max(nrs) + 1)])
-        if nrs != expected_nrs:
-            return True
-
-        return False
+        return nrs != tuple(range(min(nrs), max(nrs) + 1))
 
     def normalize_depreciation_nr(self, force=False):
         """
@@ -395,7 +391,7 @@ class AssetDepreciationLine(models.Model):
         """
         return {
             t: getattr(self, f"get_{t}_account_move_line_vals", False)
-            for t in dict(self._fields["move_type"].selection).keys()
+            for t in dict(self._fields["move_type"].selection)
         }
 
     def get_depreciated_account_move_line_vals(self):
@@ -417,14 +413,14 @@ class AssetDepreciationLine(models.Model):
             "credit": amt,
             "debit": 0.0,
             "currency_id": self.currency_id.id,
-            "name": " - ".join((self.l10n_it_asset_id.display_name, self.name)),
+            "name": f"{self.l10n_it_asset_id.display_name} - {self.name}",
         }
         debit_line_vals = {
             "account_id": debit_account_id,
             "credit": 0.0,
             "debit": amt,
             "currency_id": self.currency_id.id,
-            "name": " - ".join((self.l10n_it_asset_id.display_name, self.name)),
+            "name": f"{self.l10n_it_asset_id.display_name} - {self.name}",
         }
         return [credit_line_vals, debit_line_vals]
 
@@ -435,14 +431,14 @@ class AssetDepreciationLine(models.Model):
             "credit": self.amount,
             "debit": 0.0,
             "currency_id": self.currency_id.id,
-            "name": " - ".join((self.l10n_it_asset_id.display_name, self.name)),
+            "name": f"{self.l10n_it_asset_id.display_name} - {self.name}",
         }
         debit_line_vals = {
             "account_id": self.l10n_it_asset_id.category_id.asset_account_id.id,
             "credit": 0.0,
             "debit": self.amount,
             "currency_id": self.currency_id.id,
-            "name": " - ".join((self.l10n_it_asset_id.display_name, self.name)),
+            "name": f"{self.l10n_it_asset_id.display_name} - {self.name}",
         }
         return [credit_line_vals, debit_line_vals]
 
@@ -465,14 +461,14 @@ class AssetDepreciationLine(models.Model):
             "credit": self.amount,
             "debit": 0.0,
             "currency_id": self.currency_id.id,
-            "name": " - ".join((self.l10n_it_asset_id.display_name, self.name)),
+            "name": f"{self.l10n_it_asset_id.display_name} - {self.name}",
         }
         debit_line_vals = {
             "account_id": self.depreciation_id.loss_account_id.id,
             "credit": 0.0,
             "debit": self.amount,
             "currency_id": self.currency_id.id,
-            "name": " - ".join((self.l10n_it_asset_id.display_name, self.name)),
+            "name": f"{self.l10n_it_asset_id.display_name} - {self.name}",
         }
         return [credit_line_vals, debit_line_vals]
 

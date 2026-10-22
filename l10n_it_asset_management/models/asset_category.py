@@ -49,7 +49,6 @@ class AssetCategory(models.Model):
     asset_account_id = fields.Many2one(
         "account.account",
         required=True,
-        string="Asset Account",
     )
 
     comment = fields.Text()
@@ -57,19 +56,16 @@ class AssetCategory(models.Model):
     company_id = fields.Many2one(
         "res.company",
         default=lambda self: self.get_default_company_id(),
-        string="Company",
     )
 
     depreciation_account_id = fields.Many2one(
         "account.account",
         required=True,
-        string="Depreciation Account",
     )
 
     fund_account_id = fields.Many2one(
         "account.account",
         required=True,
-        string="Fund Account",
     )
 
     gain_account_id = fields.Many2one(
@@ -78,7 +74,7 @@ class AssetCategory(models.Model):
         string="Capital Gain Account",
     )
 
-    journal_id = fields.Many2one("account.journal", required=True, string="Journal")
+    journal_id = fields.Many2one("account.journal", required=True)
 
     loss_account_id = fields.Many2one(
         "account.account",
@@ -98,7 +94,6 @@ class AssetCategory(models.Model):
 
     tag_ids = fields.Many2many(
         "asset.tag",
-        string="Tag",
     )
 
     type_ids = fields.One2many(

@@ -16,7 +16,6 @@ class AssetCategoryDepreciationType(models.Model):
         ondelete="cascade",
         readonly=True,
         required=True,
-        string="Category",
     )
 
     company_id = fields.Many2one(

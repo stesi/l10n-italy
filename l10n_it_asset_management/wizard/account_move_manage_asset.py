@@ -3,6 +3,8 @@
 # Copyright 2023 Simone Rubino - Aion Tech
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from typing import ClassVar
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.fields import Command
@@ -27,7 +29,6 @@ class WizardAccountMoveManageAsset(models.TransientModel):
 
     category_id = fields.Many2one(
         "asset.category",
-        string="Category",
     )
 
     code = fields.Char(
@@ -37,7 +38,6 @@ class WizardAccountMoveManageAsset(models.TransientModel):
     company_id = fields.Many2one(
         "res.company",
         default=lambda self: self.get_default_company_id(),
-        string="Company",
     )
 
     currency_id = fields.Many2one(
@@ -105,7 +105,7 @@ class WizardAccountMoveManageAsset(models.TransientModel):
     used = fields.Boolean()
 
     # Mapping between move journal type and depreciation line type
-    _move_journal_type_2_dep_line_type = {
+    _move_journal_type_2_dep_line_type: ClassVar[dict[str, str]] = {
         "purchase": "in",
         "sale": "out",
         "in_invoice": "in",
@@ -115,7 +115,7 @@ class WizardAccountMoveManageAsset(models.TransientModel):
     }
 
     # Every method used in here must return an asset
-    _management_type_2_method = {
+    _management_type_2_method: ClassVar[dict] = {
         "create": lambda w: w.create_asset(),
         "dismiss": lambda w: w.dismiss_asset(),
         "partial_dismiss": lambda w: w.partial_dismiss_asset(),
@@ -158,13 +158,13 @@ class WizardAccountMoveManageAsset(models.TransientModel):
             moves = self.move_ids
             move_types = set(moves.mapped("journal_id.type"))
 
-            self.is_move_state_ok = all([m.state == "posted" for m in moves])
+            self.is_move_state_ok = all(m.state == "posted" for m in moves)
             self.move_line_ids = moves.mapped("line_ids").filtered(
                 lambda line: not line.asset_accounting_info_ids
             )
             move_type = moves[0].move_type
 
-            if any([move.move_type != move_type for move in moves]):
+            if any(move.move_type != move_type for move in moves):
                 move_type = "wrong"
             if move_type == "entry":
                 move_type = "general"
@@ -242,10 +242,8 @@ class WizardAccountMoveManageAsset(models.TransientModel):
             )
 
         if not all(
-            [
-                line.account_id == self.category_id.asset_account_id
-                for line in self.move_line_ids
-            ]
+            line.account_id == self.category_id.asset_account_id
+            for line in self.move_line_ids
         ):
             categ_name = self.category_id.display_name
             acc_name = self.category_id.asset_account_id.display_name
@@ -284,11 +282,8 @@ class WizardAccountMoveManageAsset(models.TransientModel):
 
         if (
             not all(
-                [
-                    line.account_id
-                    == self.l10n_it_asset_id.category_id.asset_account_id
-                    for line in self.move_line_ids
-                ]
+                line.account_id == self.l10n_it_asset_id.category_id.asset_account_id
+                for line in self.move_line_ids
             )
             and not self.dismiss_asset_without_sale
         ):
@@ -333,10 +328,8 @@ class WizardAccountMoveManageAsset(models.TransientModel):
             )
 
         if not all(
-            [
-                line.account_id == self.l10n_it_asset_id.category_id.asset_account_id
-                for line in self.move_line_ids
-            ]
+            line.account_id == self.l10n_it_asset_id.category_id.asset_account_id
+            for line in self.move_line_ids
         ):
             ass_name = self.l10n_it_asset_id.display_name
             ass_acc = self.l10n_it_asset_id.category_id.asset_account_id.display_name

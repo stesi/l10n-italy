@@ -43,7 +43,6 @@ class WizardAssetsGenerateDepreciations(models.TransientModel):
     company_id = fields.Many2one(
         "res.company",
         default=lambda self: self.get_default_company_id(),
-        string="Company",
     )
 
     date_dep = fields.Date(
@@ -114,9 +113,9 @@ class WizardAssetsGenerateDepreciations(models.TransientModel):
 
     def _get_depreciation_context(self):
         # Add depreciation date in context just in case
-        depreciation_context = dict(
-            dep_date=self.date_dep,
-        )
+        depreciation_context = {
+            "dep_date": self.date_dep,
+        }
         override_journal = self.journal_id
         if override_journal:
             depreciation_context["l10n_it_asset_override_journal"] = self.journal_id

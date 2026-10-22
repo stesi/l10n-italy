@@ -37,7 +37,6 @@ class AssetDepreciationModeLine(models.Model):
         ondelete="cascade",
         required=True,
         readonly=True,
-        string="Mode",
     )
 
     percentage = fields.Float()

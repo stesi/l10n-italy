@@ -36,11 +36,11 @@ class WizardAssetPrevisionalReport(models.TransientModel):
 
     @api.model
     def get_default_date(self):
-        return date(date.today().year - 1, 12, 31)
+        return date(fields.Date.context_today(self).year - 1, 12, 31)
 
     @api.model
     def get_default_report_footer_year(self):
-        return str(date.today().year)
+        return str(fields.Date.context_today(self).year)
 
     @api.model
     def get_default_type_ids(self):
@@ -67,7 +67,6 @@ class WizardAssetPrevisionalReport(models.TransientModel):
         "res.company",
         default=lambda self: self.get_default_company_id(),
         required=True,
-        string="Company",
     )
 
     date = fields.Date(
@@ -135,7 +134,7 @@ class WizardAssetPrevisionalReport(models.TransientModel):
         if self.type_ids:
             assets = assets.filtered(
                 lambda a: any(
-                    [d.type_id.id in self.type_ids.ids for d in a.depreciation_ids]
+                    d.type_id.id in self.type_ids.ids for d in a.depreciation_ids
                 )
             )
         return assets
