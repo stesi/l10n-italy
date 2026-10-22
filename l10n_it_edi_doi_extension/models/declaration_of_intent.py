@@ -113,7 +113,7 @@ class L10nItDeclarationOfIntent(models.Model):
     def _compute_not_yet_invoiced(self):
         received_doi = self.filtered(lambda r: r.type == "out")
         issued_doi = self - received_doi
-        super(L10nItDeclarationOfIntent, received_doi)._compute_not_yet_invoiced()
+        res = super(L10nItDeclarationOfIntent, received_doi)._compute_not_yet_invoiced()
         for declaration in issued_doi:
             relevant_orders = declaration.purchase_order_ids.filtered(
                 lambda order: order.state == "purchase"
@@ -121,6 +121,7 @@ class L10nItDeclarationOfIntent(models.Model):
             declaration.not_yet_invoiced = sum(
                 relevant_orders.mapped("l10n_it_edi_doi_not_yet_invoiced")
             )
+        return res
 
     @api.ondelete(at_uninstall=False)
     def _unlink_except_linked_to_purchase_document(self):

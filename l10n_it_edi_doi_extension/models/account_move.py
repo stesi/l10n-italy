@@ -66,17 +66,18 @@ class AccountMove(models.Model):
     def _compute_l10n_it_edi_doi_use(self):
         purchase_move_ids = self.filtered(lambda x: x.doi_type == "in")
         other_move_ids = self - purchase_move_ids
-        super(AccountMove, other_move_ids)._compute_l10n_it_edi_doi_use()
+        res = super(AccountMove, other_move_ids)._compute_l10n_it_edi_doi_use()
         for move in purchase_move_ids:
             move.l10n_it_edi_doi_use = (
                 move.l10n_it_edi_doi_id or move.country_code == "IT"
             )
+        return res
 
     def _compute_l10n_it_edi_doi_warning(self):
         """Override to show custom warning when DOI amounts don't cover
         invoice total.
         """
-        super()._compute_l10n_it_edi_doi_warning()
+        res = super()._compute_l10n_it_edi_doi_warning()
         for move in self:
             # Clear the warning first
             move.l10n_it_edi_doi_warning = ""
@@ -99,11 +100,12 @@ class AccountMove(models.Model):
                     covered=covered,
                     total=total,
                 )
+        return res
 
     def _compute_l10n_it_edi_doi_amount(self):
         purchase_move_ids = self.filtered(lambda x: x.doi_type == "in")
         other_move_ids = self - purchase_move_ids
-        super(AccountMove, other_move_ids)._compute_l10n_it_edi_doi_amount()
+        res = super(AccountMove, other_move_ids)._compute_l10n_it_edi_doi_amount()
         for move in purchase_move_ids:
             tax = move.company_id.l10n_it_edi_doi_bill_tax_id
             if not tax or not move.l10n_it_edi_doi_id:
@@ -113,11 +115,12 @@ class AccountMove(models.Model):
                 lambda line, tax=tax: tax in line.tax_ids
             )
             move.l10n_it_edi_doi_amount = sum(declaration_lines.mapped("price_total"))
+        return res
 
     def _compute_l10n_it_edi_doi_id(self):
         purchase_move_ids = self.filtered(lambda x: x.doi_type == "in")
         other_move_ids = self - purchase_move_ids
-        super(AccountMove, other_move_ids)._compute_l10n_it_edi_doi_id()
+        res = super(AccountMove, other_move_ids)._compute_l10n_it_edi_doi_id()
         for move in purchase_move_ids:
             if not move.l10n_it_edi_doi_use or (
                 move.state != "draft" and not move.l10n_it_edi_doi_id
@@ -142,6 +145,7 @@ class AccountMove(models.Model):
                 doi_type="in",
             )
             move.l10n_it_edi_doi_id = declaration
+        return res
 
     def _post(self, soft=True):
         errors = []

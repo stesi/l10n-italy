@@ -142,13 +142,14 @@ class PurchaseOrder(models.Model):
 
     @api.depends("l10n_it_edi_doi_id")
     def _compute_fiscal_position_id(self):
-        super()._compute_fiscal_position_id()
+        res = super()._compute_fiscal_position_id()
         for order in self:
             declaration_fiscal_position = (
                 order.company_id.l10n_it_edi_doi_fiscal_position_id
             )
             if declaration_fiscal_position and order.l10n_it_edi_doi_id:
                 order.fiscal_position_id = declaration_fiscal_position
+        return res
 
     def _prepare_invoice(self):
         """
