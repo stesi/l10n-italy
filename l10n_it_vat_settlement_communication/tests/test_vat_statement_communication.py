@@ -57,7 +57,7 @@ class VatStatementCommunicationCase(TestVATStatementCommon):
 
         # Products
 
-        cls.product_product_10 = cls.env.ref("product.product_product_10")
+        cls.product_product_10 = cls.product_a
 
         cls.tax_22_purchase = cls.company_data_2["default_tax_purchase"]
 
@@ -65,7 +65,7 @@ class VatStatementCommunicationCase(TestVATStatementCommon):
 
         # Partners
 
-        cls.res_partner_1 = cls.env.ref("base.res_partner_1")
+        cls.res_partner_1 = cls.partner_a
 
         # Type of periods
 
@@ -556,12 +556,12 @@ class VatStatementCommunicationCase(TestVATStatementCommon):
             "comunicazione.liquidazione"
         ].create(self.get_vals_comunicazione_liquidazione())
 
-        with Form(
-            comunicazione_liquidazione_quarter
-        ) as comunicazione_liquidazione_form:
-            with comunicazione_liquidazione_form.quadri_vp_ids.new() as c_l_vp_form:
-                c_l_vp_form.period_type = "quarter"
-                c_l_vp_form.quarter = 5
-                c_l_vp_form.liquidazioni_ids.add(vat_statement_last_quarter_2022)
+        with (
+            Form(comunicazione_liquidazione_quarter) as comunicazione_liquidazione_form,
+            comunicazione_liquidazione_form.quadri_vp_ids.new() as c_l_vp_form,
+        ):
+            c_l_vp_form.period_type = "quarter"
+            c_l_vp_form.quarter = 5
+            c_l_vp_form.liquidazioni_ids.add(vat_statement_last_quarter_2022)
 
         self._check_file_report(comunicazione_liquidazione_quarter)

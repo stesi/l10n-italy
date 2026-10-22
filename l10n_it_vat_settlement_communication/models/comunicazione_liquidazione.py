@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from lxml import etree
 
 from odoo import api, fields, models
@@ -14,7 +16,7 @@ etree.register_namespace("vi", NS_IV)
 
 
 class ComunicazioneLiquidazione(models.Model):
-    _inherit = ["mail.thread"]
+    _inherit: ClassVar[list[str]] = ["mail.thread"]
     _name = "comunicazione.liquidazione"
     _description = "VAT statement communication"
 
@@ -55,9 +57,11 @@ class ComunicazioneLiquidazione(models.Model):
         return (last.identificativo or 0) + 1
 
     company_id = fields.Many2one(
-        "res.company", string="Company", required=True, default=_default_company
+        "res.company", required=True, default=lambda self: self._default_company()
     )
-    identificativo = fields.Integer(string="Identifier", default=_get_identificativo)
+    identificativo = fields.Integer(
+        string="Identifier", default=lambda self: self._get_identificativo()
+    )
     name = fields.Char(compute="_compute_name")
     year = fields.Integer(required=True)
     last_month = fields.Integer(string="Last month")
@@ -123,9 +127,7 @@ class ComunicazioneLiquidazione(models.Model):
         x1_2_Comunicazione.append(x1_2_1_Frontespizio)
 
         x1_2_2_DatiContabili = etree.Element(etree.QName(NS_IV, "DatiContabili"))
-        nr_modulo = 0
-        for quadro in self.quadri_vp_ids:
-            nr_modulo += 1
+        for nr_modulo, quadro in enumerate(self.quadri_vp_ids, start=1):
             modulo = self.with_context(nr_modulo=nr_modulo)._export_xml_get_dati_modulo(
                 quadro
             )
@@ -195,19 +197,21 @@ class ComunicazioneLiquidazione(models.Model):
                     )
                 )
         # CodiceCaricaDichiarante
-        if self.declarant_fiscalcode:
-            if not self.codice_carica_id:
-                raise ValidationError(self.env._("Specify role code of declarant"))
+        if self.declarant_fiscalcode and not self.codice_carica_id:
+            raise ValidationError(self.env._("Specify role code of declarant"))
         # CodiceFiscaleSocieta:
         # Obbligatori per codice carica 9
-        if self.codice_carica_id and self.codice_carica_id.code == "9":
-            if not self.declarant_fiscalcode_company:
-                raise ValidationError(
-                    self.env._(
-                        "With this role code, you need to specify fiscal code "
-                        "of declarant company"
-                    )
+        if (
+            self.codice_carica_id
+            and self.codice_carica_id.code == "9"
+            and not self.declarant_fiscalcode_company
+        ):
+            raise ValidationError(
+                self.env._(
+                    "With this role code, you need to specify fiscal code "
+                    "of declarant company"
                 )
+            )
         # ImpegnoPresentazione::
         if self.delegate_fiscalcode:
             if not self.delegate_commitment:
