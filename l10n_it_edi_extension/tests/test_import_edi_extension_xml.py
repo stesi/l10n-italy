@@ -186,10 +186,12 @@ class TestFatturaPAXMLValidation(Common):
         partner = invoice.partner_id
         self.assertEqual(partner.name, partner_name)
 
-    def test_avoid_create_partner(self):
-        """Partner is not created during import if the setting is disabled."""
+    def test_create_partner_setting_disabled(self):
+        """The core import creates the partner even if the setting is disabled,
+        also when the e-bill has no VAT number."""
         self.env.company.l10n_edi_it_create_partner = False
-        partner_name = "SOCIETA' BETA SRL"
+        self.company.l10n_edi_it_create_partner = False
+        partner_name = "Societa' Alpha SRL"
         # pre-condition
         partner = self.env["res.partner"].search(
             [
@@ -200,11 +202,26 @@ class TestFatturaPAXMLValidation(Common):
         self.assertFalse(partner)
 
         # Act
-        invoice = self._assert_import_invoice("IT02780790107_11004.xml", [{}])
+        invoice = self._assert_import_invoice(
+            "IT02780790107_11005.xml",
+            [{}],
+            xml_to_apply="""
+                <xpath expr="//CedentePrestatore//IdFiscaleIVA" position="replace">
+                    <CodiceFiscale>RSSMRA85T10A562S</CodiceFiscale>
+                </xpath>
+            """,
+        )
 
         # Assert
-        partner = invoice.partner_id
-        self.assertFalse(partner)
+        self.assertRecordValues(
+            invoice.partner_id,
+            [
+                {
+                    "name": partner_name,
+                    "l10n_it_codice_fiscale": "RSSMRA85T10A562S",
+                },
+            ],
+        )
 
     def test_min_import_detail_level(self):
         """If import detail level is Minimum,

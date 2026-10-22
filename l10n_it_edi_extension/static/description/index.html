@@ -715,30 +715,36 @@ than the amount in the XML a message is shown in the bill:<ul>
 <h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
 <p><strong>Italiano</strong></p>
 <p>Le uniche configurazioni disponibili sono:</p>
-<ul class="simple">
-<li>Livello di dettaglio importazione e-fatture: in Fatturazione (o
+<ul>
+<li><p class="first">Livello di dettaglio importazione e-fatture: in Fatturazione (o
 Contabilità per EE) &gt; Configurazione &gt; Impostazioni &gt; Fatturazione
 Elettronica Italiana, valorizzare “Livello di dettaglio importazione
 e-fatture” per importare le fatture elettroniche senza righe, con una
 riga per ogni aliquota, oppure con tutte le righe (default). Questa
 configurazione può essere sovrascritta dal campo “Livello di dettaglio
-importazione e-fatture” in ogni fornitore.</li>
-<li>Crea il partner se non esiste durante l’importazione: in Fatturazione
+importazione e-fatture” in ogni fornitore.</p>
+</li>
+<li><p class="first">Crea il partner se non esiste durante l’importazione: in Fatturazione
 (o Contabilità per EE) &gt; Configurazione &gt; Impostazioni &gt; Fatturazione
 Elettronica Italiana, spuntare l’opzione se si vuole attivare la
-funzionalità per i dati dei nodi:<ul>
+funzionalità per i dati dei nodi:</p>
+<ul class="simple">
 <li><tt class="docutils literal">&lt;CessionarioCommittente&gt;</tt></li>
 <li><tt class="docutils literal">&lt;CedentePrestatore&gt;</tt></li>
 <li><tt class="docutils literal">&lt;RappresentanteFiscale&gt;</tt></li>
 </ul>
+<p>Per <tt class="docutils literal">&lt;CessionarioCommittente&gt;</tt> e <tt class="docutils literal">&lt;CedentePrestatore&gt;</tt>
+l’importazione di Odoo crea il partner che non trova anche con
+l’opzione disattivata, pure in assenza di partita IVA.</p>
 </li>
-<li>Prodotto predefinito fatture elettroniche fornitore: è possibile
+<li><p class="first">Prodotto predefinito fatture elettroniche fornitore: è possibile
 impostare un prodotto nel campo apposito del fornitore, nella scheda
 “Fatturazione”, sezione “Fatture cliente”. Durante l’importazione di
 livello “Massimo”: questo prodotto sarà impostato nelle righe della
 fattura importata se nessun altro prodotto viene trovato. Durante
 l’importazione di livello “Aliquota fiscale”: questo prodotto sarà
-impostato nelle righe della fattura importata.</li>
+impostato nelle righe della fattura importata.</p>
+</li>
 </ul>
 <p>Non sono necessarie altre configurazioni specifiche per
 l10n_it_edi_extension: una volta installato, le sue funzionalità sono
@@ -773,27 +779,33 @@ saranno modificati in base a quanto presente in una delle loro fatture
 durante l’importazione.</p>
 <p><strong>English</strong></p>
 <p>The only available configurations are:</p>
-<ul class="simple">
-<li>E-invoice import detail level: in Invoicing (or Accounting for EE) &gt;
+<ul>
+<li><p class="first">E-invoice import detail level: in Invoicing (or Accounting for EE) &gt;
 Configuration &gt; Settings &gt; Italian Electronic Invoicing, set
 “E-invoice import detail level” to import electronic invoices without
 lines, with one line per tax rate, or with all lines (default). This
 configuration can be overridden by the “E-invoice import detail level”
-field in each supplier.</li>
-<li>Create partner if not existing during import: in Invoicing (or
+field in each supplier.</p>
+</li>
+<li><p class="first">Create partner if not existing during import: in Invoicing (or
 Accounting for EE) &gt; Configuration &gt; Settings &gt; Italian Electronic
 Invoicing, check this option if you want to enable the functionality
-for the following node data:<ul>
+for the following node data:</p>
+<ul class="simple">
 <li><tt class="docutils literal">&lt;CessionarioCommittente&gt;</tt></li>
 <li><tt class="docutils literal">&lt;CedentePrestatore&gt;</tt></li>
 <li><tt class="docutils literal">&lt;RappresentanteFiscale&gt;</tt></li>
 </ul>
+<p>For <tt class="docutils literal">&lt;CessionarioCommittente&gt;</tt> and <tt class="docutils literal">&lt;CedentePrestatore&gt;</tt> the Odoo
+import creates the partner it does not find even with the option
+disabled, also without VAT number.</p>
 </li>
-<li>E-bills default product: You can set a product in the supplier’s field
+<li><p class="first">E-bills default product: You can set a product in the supplier’s field
 in the “Invoicing” tab, “Customer Invoices” section. During “Maximum”
 level imports: this product will be set in the imported invoice lines
 if no other product is found. During “Tax Rate” level imports: this
-product will be set in the imported invoice lines.</li>
+product will be set in the imported invoice lines.</p>
+</li>
 </ul>
 <p>No other specific configurations are required for l10n_it_edi_extension:
 once installed, its features are active and automatically integrate into

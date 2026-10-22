@@ -384,6 +384,7 @@ Le uniche configurazioni disponibili sono:
   riga per ogni aliquota, oppure con tutte le righe (default). Questa
   configurazione può essere sovrascritta dal campo "Livello di dettaglio
   importazione e-fatture" in ogni fornitore.
+
 - Crea il partner se non esiste durante l'importazione: in Fatturazione
   (o Contabilità per EE) > Configurazione > Impostazioni > Fatturazione
   Elettronica Italiana, spuntare l'opzione se si vuole attivare la
@@ -392,6 +393,10 @@ Le uniche configurazioni disponibili sono:
   - ``<CessionarioCommittente>``
   - ``<CedentePrestatore>``
   - ``<RappresentanteFiscale>``
+
+  Per ``<CessionarioCommittente>`` e ``<CedentePrestatore>``
+  l'importazione di Odoo crea il partner che non trova anche con
+  l'opzione disattivata, pure in assenza di partita IVA.
 
 - Prodotto predefinito fatture elettroniche fornitore: è possibile
   impostare un prodotto nel campo apposito del fornitore, nella scheda
@@ -443,6 +448,7 @@ The only available configurations are:
   lines, with one line per tax rate, or with all lines (default). This
   configuration can be overridden by the "E-invoice import detail level"
   field in each supplier.
+
 - Create partner if not existing during import: in Invoicing (or
   Accounting for EE) > Configuration > Settings > Italian Electronic
   Invoicing, check this option if you want to enable the functionality
@@ -451,6 +457,10 @@ The only available configurations are:
   - ``<CessionarioCommittente>``
   - ``<CedentePrestatore>``
   - ``<RappresentanteFiscale>``
+
+  For ``<CessionarioCommittente>`` and ``<CedentePrestatore>`` the Odoo
+  import creates the partner it does not find even with the option
+  disabled, also without VAT number.
 
 - E-bills default product: You can set a product in the supplier's field
   in the "Invoicing" tab, "Customer Invoices" section. During "Maximum"

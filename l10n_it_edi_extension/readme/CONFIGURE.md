@@ -7,6 +7,8 @@ Le uniche configurazioni disponibili sono:
      - `<CessionarioCommittente>`
      - `<CedentePrestatore>`
      - `<RappresentanteFiscale>`
+
+     Per `<CessionarioCommittente>` e `<CedentePrestatore>` l'importazione di Odoo crea il partner che non trova anche con l'opzione disattivata, pure in assenza di partita IVA.
   - Prodotto predefinito fatture elettroniche fornitore: è possibile impostare un prodotto nel campo apposito del fornitore, nella scheda "Fatturazione", sezione "Fatture cliente".
     Durante l'importazione di livello "Massimo": questo prodotto sarà impostato nelle righe della fattura importata se nessun altro prodotto viene trovato.
     Durante l'importazione di livello "Aliquota fiscale": questo prodotto sarà impostato nelle righe della fattura importata.
@@ -33,6 +35,8 @@ The only available configurations are:
      - `<CessionarioCommittente>`
      - `<CedentePrestatore>`
      - `<RappresentanteFiscale>`
+
+     For `<CessionarioCommittente>` and `<CedentePrestatore>` the Odoo import creates the partner it does not find even with the option disabled, also without VAT number.
   - E-bills default product: You can set a product in the supplier's field in the "Invoicing" tab, "Customer Invoices" section.
     During "Maximum" level imports: this product will be set in the imported invoice lines if no other product is found.
     During "Tax Rate" level imports: this product will be set in the imported invoice lines.
