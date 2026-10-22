@@ -183,7 +183,7 @@ class StockDeliveryNoteLine(models.Model):
                 "name": name,
                 "product_id": move.product_id.id,
                 "product_qty": move.quantity,
-                "product_uom_id": move.product_uom.id,
+                "product_uom_id": move.uom_id.id,
             }
 
             if move.sale_line_id:

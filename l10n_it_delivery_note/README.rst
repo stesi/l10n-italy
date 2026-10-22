@@ -274,6 +274,8 @@ Contributors
 
   - Simone Rubino <simone.rubino@aion-tech.it>
 
+- Gabriele Portente <portente.g@stesi.consulting>
+
 Maintainers
 -----------
 
