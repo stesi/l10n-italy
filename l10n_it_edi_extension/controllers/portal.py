@@ -92,7 +92,10 @@ class FatturaPAController(Controller):
         html = self.get_fattura_elettronica_preview(doc_data)
         if isinstance(html, bytes):
             html = html.decode()
-        pdf = request.env["ir.actions.report"]._run_wkhtmltopdf([html])
+        report_service = request.env["ir.actions.report"]
+        pdf = report_service._run_pdf_engine_without_processing(
+            report_service._get_pdf_engine(), [html]
+        )
 
         pdfhttpheaders = [
             ("Content-Type", "application/pdf"),

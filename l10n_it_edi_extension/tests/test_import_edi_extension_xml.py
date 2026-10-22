@@ -578,7 +578,13 @@ class TestFatturaPAPreview(Common, HttpCase):
         with mute_logger("odoo.http"):
             other_company_response = self.url_open(preview_url)
         self.authenticate(self.env.user.login, self.env.user.login)
-        user_response = self.url_open(preview_url)
+        # The PDF engine module may be missing, the rendering is not tested here
+        with patch.object(
+            self.registry["ir.actions.report"],
+            "_run_pdf_engine_without_processing",
+            return_value=b"%PDF-1.4",
+        ):
+            user_response = self.url_open(preview_url)
 
         # Assert
         self.assertEqual(other_company_response.status_code, 403)
