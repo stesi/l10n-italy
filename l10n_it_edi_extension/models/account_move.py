@@ -185,7 +185,7 @@ class AccountMoveInherit(models.Model):
             )
         )
         for invoice in invoices_to_check:
-            error_messages = list()
+            error_messages = []
 
             if error_message := invoice._l10n_it_edi_check_amount_untaxed():
                 error_messages.append(error_message)
@@ -217,13 +217,14 @@ class AccountMoveInherit(models.Model):
     def _get_invoice_legal_documents(self, filetype, allow_fallback=False):
         self.ensure_one()
 
-        if filetype == "fatturapa":
-            if fatturapa_attachment := self.l10n_it_edi_ext_attachment_in_id:
-                return {
-                    "filename": fatturapa_attachment.name,
-                    "filetype": "xml",
-                    "content": fatturapa_attachment.raw,
-                }
+        if filetype == "fatturapa" and (
+            fatturapa_attachment := self.l10n_it_edi_ext_attachment_in_id
+        ):
+            return {
+                "filename": fatturapa_attachment.name,
+                "filetype": "xml",
+                "content": fatturapa_attachment.raw,
+            }
         return super()._get_invoice_legal_documents(
             filetype, allow_fallback=allow_fallback
         )
@@ -269,18 +270,16 @@ class AccountMoveInherit(models.Model):
         if self.narration:
             try:
                 narration_text = html2plaintext(self.narration)
-            except Exception:
+            except Exception:  # noqa: BLE001 - an unreadable narration must not block the export
                 narration_text = ""
 
             # max length of Causale is 200
             for causale in narration_text.split("\n"):
                 if not causale:
                     continue
-                causale_list_200 = [
+                causale_list.extend(
                     causale[i : i + 200] for i in range(0, len(causale), 200)
-                ]
-                for causale200 in causale_list_200:
-                    causale_list.append(causale200)
+                )
 
         res["causale"] = causale_list
 
@@ -503,7 +502,7 @@ class AccountMoveInherit(models.Model):
 
     def _l10n_it_edi_import_line(self, element, move_line, extra_info=None):
         if extra_info is None:
-            extra_info = dict()
+            extra_info = {}
         messages_to_log = []
         company = move_line.company_id
         partner = move_line.partner_id
@@ -744,7 +743,7 @@ class AccountMoveInherit(models.Model):
             buyer_seller_info = self._l10n_it_buyer_seller_info()
             partner_info = buyer_seller_info[role]
         else:
-            partner_info = dict()
+            partner_info = {}
             self._l10n_it_edi_extend_partner_info(role, partner_info)
         return partner_info
 
@@ -752,7 +751,7 @@ class AccountMoveInherit(models.Model):
         if partner_info := self._l10n_it_edi_extension_get_partner_info_by_role(
             tree, role
         ):
-            vals = dict()
+            vals = {}
             for field_name, partner_info_xpath in [
                 ("city", "city_xpath"),
                 ("email", "email_xpath"),
@@ -831,7 +830,7 @@ class AccountMoveInherit(models.Model):
             if last_name := get_text(tree, partner_info["last_name_xpath"]):
                 vals["lastname"] = last_name
         else:
-            vals = dict()
+            vals = {}
         return vals
 
     def _l10n_it_edi_extension_create_partner(self, invoice_data, role):

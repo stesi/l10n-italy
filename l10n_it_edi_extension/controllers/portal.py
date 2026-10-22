@@ -38,11 +38,12 @@ class FatturaPAController(Controller):
         name = doc_data.get("filename", "")
         content = doc_data.get("content", b"")
         parser = etree.XMLParser(recover=True, resolve_entities=False)
-        if (xml_tree := parse_xml(parser, name, content)) is None:
-            # The file may have a Cades signature, trying to remove it
-            if (xml_tree := parse_xml(parser, name, remove_signature(content))) is None:
-                _logger.info("Italian EDI invoice file %s cannot be decoded.", name)
-                return []
+        # The file may have a Cades signature, trying to remove it
+        if (xml_tree := parse_xml(parser, name, content)) is None and (
+            xml_tree := parse_xml(parser, name, remove_signature(content))
+        ) is None:
+            _logger.info("Italian EDI invoice file %s cannot be decoded.", name)
+            return []
         # >8
 
         xml_string = etree.tostring(
@@ -75,15 +76,13 @@ class FatturaPAController(Controller):
     def fatturapa_preview(self, invoice_id, **data):
         invoice = request.env["account.move"].sudo().browse(int(invoice_id))
 
-        if doc_data := invoice._get_invoice_legal_documents(
+        doc_data = invoice._get_invoice_legal_documents(
             "fatturapa", allow_fallback=True
-        ):
-            if errors := doc_data.get("errors"):
-                raise UserError(
-                    request.env._(
-                        "Error while creating XML:\n- %s", "\n- ".join(errors)
-                    )
-                )
+        )
+        if doc_data and (errors := doc_data.get("errors")):
+            raise UserError(
+                request.env._("Error while creating XML:\n- %s", "\n- ".join(errors))
+            )
 
         html = self.get_fattura_elettronica_preview(doc_data)
         if isinstance(html, bytes):
