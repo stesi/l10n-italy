@@ -6,3 +6,4 @@
 - Francesco Apruzzese \<<f.apruzzese@apuliasoftware.it>\>
 - Sergio Zanchetta \<<https://github.com/primes2h>\>
 - Matteo Boscolo \<<https://www.omniasolutions.website>\>
+- Gabriele Portente \<<portente.g@stesi.consulting>\>
