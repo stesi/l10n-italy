@@ -38,11 +38,11 @@ class ComunicazioneLiquidazione(models.Model):
                         period_type = self.env._("month")
                     else:
                         period_type = self.env._("quarter")
-                    name += f"{str(dich.year)} {period_type}"
+                    name += f"{dich.year!s} {period_type}"
                 if quadro.period_type == "month":
-                    name += f", {str(quadro.month)}"
+                    name += f", {quadro.month!s}"
                 else:
-                    name += f", {str(quadro.quarter)}"
+                    name += f", {quadro.quarter!s}"
             dich.name = name
 
     def _get_identificativo(self):
@@ -191,8 +191,7 @@ class ComunicazioneLiquidazione(models.Model):
             if len(self.taxpayer_fiscalcode) == 16:
                 raise ValidationError(
                     self.env._(
-                        "Group's statement not valid, as fiscal code is 16 "
-                        "characters"
+                        "Group's statement not valid, as fiscal code is 16 characters"
                     )
                 )
         # CodiceCaricaDichiarante
