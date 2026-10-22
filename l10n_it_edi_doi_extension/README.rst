@@ -152,6 +152,7 @@ Contributors
 - `Stesi Consulting <https://www.stesi.consulting>`__:
 
   - Michele Di Croce <dicroce.m@stesi.consulting>
+  - Gabriele Portente <portente.g@stesi.consulting>
 
 Maintainers
 -----------
