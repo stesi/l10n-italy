@@ -334,7 +334,7 @@ class TestTax(TestVATStatementCommon):
         self.assertEqual(len(statement.payment_ids), 2)
 
         # Act
-        report_content, report_type = self.env["ir.actions.report"]._render_qweb_html(
+        report_content, _report_type = self.env["ir.actions.report"]._render_qweb_html(
             "l10n_it_account_vat_period_end_settlement.report_vat_statement",
             statement.ids,
         )

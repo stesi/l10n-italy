@@ -51,12 +51,12 @@ class VatPeriodEndStatementReport(models.AbstractModel):
             (
                 tax_name,
                 base,
-                tax_val,
+                _tax_val,
                 deductible,
                 undeductible,
-                debit_balance,
-                credit_balance,
-                customer_balance,
+                _debit_balance,
+                _credit_balance,
+                _customer_balance,
                 supplier_balance,
             ) = tax._compute_totals_tax(
                 {
@@ -83,7 +83,7 @@ class VatPeriodEndStatementReport(models.AbstractModel):
         if statement_account_line is None:
             statement_account_line = []
         if account_type != "credit" and account_type != "debit":
-            raise Exception(self.env._("Account type neither credit and debit !"))
+            raise ValueError(self.env._("Account type neither credit and debit !"))
 
         account_amounts = {}
         for line in statement_account_line:

@@ -11,7 +11,7 @@ class AddPeriod(models.TransientModel):
     _name = "add.period.to.vat.statement"
     _description = "Add period to VAT Settlement"
 
-    period_id = fields.Many2one("date.range", "Period", required=True)
+    period_id = fields.Many2one("date.range", required=True)
 
     def add_period(self):
         self.ensure_one()
@@ -22,12 +22,10 @@ class AddPeriod(models.TransientModel):
         if wizard.period_id.vat_statement_id:
             raise UserError(
                 self.env._(
-                    "Period (%(name)s) is associated to settlement (%(date)s) yet"
+                    "Period (%(name)s) is associated to settlement (%(date)s) yet",
+                    name=wizard.period_id.name,
+                    date=wizard.period_id.vat_statement_id.date,
                 )
-                % {
-                    "name": wizard.period_id.name,
-                    "date": wizard.period_id.vat_statement_id.date,
-                }
             )
         statement_id = self.env.context["active_id"]
         wizard.period_id.vat_statement_id = statement_id
