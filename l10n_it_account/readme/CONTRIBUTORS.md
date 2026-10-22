@@ -7,3 +7,4 @@
 - Marco Colombo - Phi S.r.l. \<<marco.colombo@phi.technology>\>
 - [TAKOBI](https://takobi.online):
   - Simone Rubino \<<sir@takobi.online>\>
+- Gabriele Portente \<<portente.g@stesi.consulting>\>
