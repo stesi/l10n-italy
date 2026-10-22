@@ -9,3 +9,4 @@
 - [Aion Tech](https://aiontech.company/):
   - Simone Rubino \<<simone.rubino@aion-tech.it>\>
 - [Nextev Srl](https://www.nextev.it)
+- Gabriele Portente \<<portente.g@stesi.consulting>\>
