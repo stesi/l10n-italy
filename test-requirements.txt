@@ -1,0 +1,7 @@
+odoo-addon-account_fiscal_year @ git+https://github.com/stesi/account-financial-tools@20.0-mig-account_fiscal_year#subdirectory=account_fiscal_year
+odoo-addon-account_tax_balance @ git+https://github.com/OCA/account-financial-reporting@refs/pull/1586/head#subdirectory=account_tax_balance
+odoo-addon-account_financial_report @ git+https://github.com/OCA/account-financial-reporting@refs/pull/1584/head#subdirectory=account_financial_report
+odoo-addon-report_xlsx @ git+https://github.com/OCA/reporting-engine@refs/pull/1203/head#subdirectory=report_xlsx
+odoo-addon-report_xlsx_helper @ git+https://github.com/OCA/reporting-engine@refs/pull/1214/head#subdirectory=report_xlsx_helper
+odoo-addon-delivery_carrier_partner @ git+https://github.com/OCA/delivery-carrier@refs/pull/1274/head#subdirectory=delivery_carrier_partner
+odoo-addon-partner_firstname @ git+https://github.com/OCA/partner-contact@refs/pull/2485/head#subdirectory=partner_firstname
