@@ -5,7 +5,7 @@
     "name": "ITA - Comunicazione liquidazione IVA",
     "summary": "Comunicazione liquidazione IVA ed esportazione file xml"
     "conforme alle specifiche dell'Agenzia delle Entrate",
-    "version": "19.0.0.0.1",
+    "version": "20.0.1.0.0",
     "category": "Account",
     "author": "Openforce di Camilli Alessandro, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-italy",
@@ -16,12 +16,11 @@
         "l10n_it_edi",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/comunicazione_liquidazione.xml",
         "views/config.xml",
         "views/account.xml",
         "wizard/export_file_view.xml",
-        "security/security.xml",
     ],
     "installable": True,
     "pre_init_hook": "pre_absorb_old_module",

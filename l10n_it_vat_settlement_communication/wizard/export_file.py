@@ -1,7 +1,6 @@
-import base64
-
 from odoo import fields, models
 from odoo.exceptions import UserError
+from odoo.tools import BinaryBytes
 
 
 class ComunicazioneLiquidazioneExportFile(models.TransientModel):
@@ -12,7 +11,7 @@ class ComunicazioneLiquidazioneExportFile(models.TransientModel):
     name = fields.Char("File Name", readonly=True, default="liquidazione.xml")
 
     def export(self):
-        comunicazione_ids = self._context.get("active_ids")
+        comunicazione_ids = self.env.context.get("active_ids")
         if not comunicazione_ids:
             raise UserError(self.env._("No communication selected"))
         if len(comunicazione_ids) > 1:
@@ -22,8 +21,7 @@ class ComunicazioneLiquidazioneExportFile(models.TransientModel):
             for comunicazione in self.env["comunicazione.liquidazione"].browse(
                 comunicazione_ids
             ):
-                out = base64.encodebytes(comunicazione.get_export_xml())
-                wizard.sudo().file_export = out
+                wizard.sudo().file_export = BinaryBytes(comunicazione.get_export_xml())
                 wizard.name = "{}_LI_{}.xml".format(
                     comunicazione.declarant_fiscalcode,
                     str(comunicazione.identificativo).rjust(5, "0"),

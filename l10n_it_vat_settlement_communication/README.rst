@@ -90,6 +90,7 @@ Contributors
 - Lorenzo Battistini
 - Lara Baggio
 - `Nextev Srl <https://nextev.it>`__ odoo@nextev.it
+- Gabriele Portente <portente.g@stesi.consulting>
 
 Maintainers
 -----------

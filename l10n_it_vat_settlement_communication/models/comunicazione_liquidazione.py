@@ -20,7 +20,7 @@ class ComunicazioneLiquidazione(models.Model):
 
     @api.model
     def _default_company(self):
-        company_id = self._context.get("company_id", self.env.company.id)
+        company_id = self.env.context.get("company_id", self.env.company.id)
         return company_id
 
     _unique_identificativo_per_company = models.Constraint(
@@ -46,7 +46,7 @@ class ComunicazioneLiquidazione(models.Model):
             dich.name = name
 
     def _get_identificativo(self):
-        company_id = self._context.get("company_id", self.env.company.id)
+        company_id = self.env.context.get("company_id", self.env.company.id)
         last = self.search(
             [("company_id", "=", company_id)],
             order="identificativo desc",
@@ -354,7 +354,7 @@ class ComunicazioneLiquidazione(models.Model):
         xModulo = etree.Element(etree.QName(NS_IV, "Modulo"))
         # Numero Modulo
         NumeroModulo = etree.SubElement(xModulo, etree.QName(NS_IV, "NumeroModulo"))
-        NumeroModulo.text = str(self._context.get("nr_modulo", 1))
+        NumeroModulo.text = str(self.env.context.get("nr_modulo", 1))
 
         if quadro.period_type == "month":
             # 1.2.2.1.1 Mese
