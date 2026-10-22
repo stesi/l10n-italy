@@ -224,7 +224,7 @@ class AccountMoveInherit(models.Model):
             return {
                 "filename": fatturapa_attachment.name,
                 "filetype": "xml",
-                "content": fatturapa_attachment.raw,
+                "content": fatturapa_attachment.raw.content,
             }
         return super()._get_invoice_legal_documents(
             filetype, allow_fallback=allow_fallback

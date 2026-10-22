@@ -94,7 +94,7 @@ class TestFatturaPAXMLValidation(Common):
         )
         with open(orig_attachment_path, "rb") as orig_attachment:
             orig_attachment_data = orig_attachment.read()
-            self.assertEqual(edi_attachment.raw, orig_attachment_data)
+            self.assertEqual(edi_attachment.raw.content, orig_attachment_data)
 
     def test_import_zip(self):
         zip_name = "xml_import.zip"
