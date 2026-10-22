@@ -119,7 +119,6 @@ class AccountMove(models.Model):
 
     standard_related_document_id = fields.Many2one(
         comodel_name="account.move.related_document",
-        string="Standard Related Document",
         help="Technical field to store the document corresponding to standard fields",
     )
 
@@ -162,11 +161,8 @@ class AccountMove(models.Model):
             if document_type == "purchase_order":
                 document_type = "order"
 
-            if (
-                document_type
-                not in dict(
-                    self.env["account.move.related_document"]._fields["type"].selection
-                ).keys()
+            if document_type not in dict(
+                self.env["account.move.related_document"]._fields["type"].selection
             ):
                 raise UserError(self.env._("Unknown document type %s", document_type))
 
@@ -189,8 +185,10 @@ class AccountMove(models.Model):
                     l10n_it_edi_related_loop_avoid=True
                 ).update(vals)
 
-    def _l10n_it_edi_get_values(self, pdf_values=None):
-        res = super()._l10n_it_edi_get_values(pdf_values=pdf_values)
+    def _l10n_it_edi_get_values(self, pdf_values=None, extra_attachments=None):
+        res = super()._l10n_it_edi_get_values(
+            pdf_values=pdf_values, extra_attachments=extra_attachments
+        )
         updated_values = self.remove_redundant_values(res)
         return updated_values
 

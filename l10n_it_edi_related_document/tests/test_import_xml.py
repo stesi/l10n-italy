@@ -92,3 +92,8 @@ class TestItEdiImport(TestItEdi):
         )
         self.assertEqual(invoice.l10n_it_cig, "CIG2")
         self.assertEqual(invoice.l10n_it_cup, "CUP2")
+
+        # The e-invoice renders, and carries the order only once
+        invoice.action_post()
+        xml = invoice._l10n_it_edi_render_xml()
+        self.assertEqual(xml.count(b"<IdDocumento>S00002</IdDocumento>"), 1)
