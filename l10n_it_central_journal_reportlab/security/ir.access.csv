@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_date_range_group_account_manager,group_account_manager model_date_range,date.range,account.group_account_manager,ru,
+access_wizard_giornale_reportlab_manager,access_wizard_giornale_reportlab manager,wizard.giornale.reportlab,account.group_account_manager,crud,
