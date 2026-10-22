@@ -17,3 +17,4 @@
   - Simone Rubino \<<simone.rubino@aion-tech.it>\>
 - [Nextev Srl](https://nextev.it/):
   - <<odoo@nextev.it>\>
+- Gabriele Portente \<<portente.g@stesi.consulting>\>

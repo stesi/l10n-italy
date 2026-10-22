@@ -194,6 +194,8 @@ Contributors
 
   - <odoo@nextev.it>
 
+- Gabriele Portente <portente.g@stesi.consulting>
+
 Maintainers
 -----------
 

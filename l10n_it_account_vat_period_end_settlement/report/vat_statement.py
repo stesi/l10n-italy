@@ -23,10 +23,14 @@ class VatPeriodEndStatementReport(models.AbstractModel):
             "time": time,
             "tax_amounts": self._get_taxes_amounts,
             "account_vat_amounts": self._get_account_vat_amounts,
-            "formatLang": formatLang,
+            "formatLang": self._format_lang,
             "env": self.env,
         }
         return vals
+
+    def _format_lang(self, env, value, **kwargs):
+        # QWeb may only call model methods and whitelisted helpers
+        return formatLang(env, value, **kwargs)
 
     def _get_statement(self, statement_id):
         statement_obj = self.env["account.vat.period.end.statement"]

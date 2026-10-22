@@ -8,7 +8,7 @@
 
 {
     "name": "ITA - Liquidazione IVA",
-    "version": "19.0.0.0.0",
+    "version": "20.0.1.0.0",
     "category": "Localization/Italy",
     "summary": "Allow to create the 'VAT Settlement'.",
     "license": "AGPL-3",
@@ -22,10 +22,9 @@
         "web",
     ],
     "data": [
+        "security/ir.access.csv",
         "wizard/add_period.xml",
         "wizard/remove_period.xml",
-        "security/ir.model.access.csv",
-        "security/security.xml",
         "report/reports.xml",
         "views/report_vatperiodendstatement.xml",
         "views/config.xml",
