@@ -29,6 +29,7 @@ class EInvoiceLineOtherData(models.Model):
         string="Data Type",
         required=True,
         size=10,
+        copy=True,
         help="TipoDato: Type of additional data (max 10 characters)",
     )
     text_ref = fields.Char(

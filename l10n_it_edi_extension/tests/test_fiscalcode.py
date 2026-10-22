@@ -3,7 +3,7 @@
 
 from codicefiscale import isvalid
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase
 
 
@@ -46,15 +46,6 @@ class TestFiscalCode(TransactionCase):
         self.assertEqual(self.partner.l10n_it_codice_fiscale, "RSSMRA84H04H501X")
 
     def test_fiscalcode_check(self):
-        # Wrong FC length
-        with self.assertRaises(ValidationError):
-            self.env["res.partner"].create(
-                {
-                    "name": "Person",
-                    "is_company": False,
-                    "l10n_it_codice_fiscale": "12345670546",
-                }
-            )
         # Correct FC
         self.env["res.partner"].create(
             {
@@ -97,7 +88,7 @@ class TestFiscalCode(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test partner",
-                "company_type": "company",
+                "vat": "IT06363391001",
             }
         )
         # pre-condition
@@ -109,30 +100,3 @@ class TestFiscalCode(TransactionCase):
 
         # Assert
         self.assertIn("Invalid Codice Fiscale", exc_message)
-
-    def test_fiscal_code_check_company_VAT_change_to_person(self):
-        """
-        When a partner changes type from company to person
-        and has a company VAT as fiscalcode,
-        the fiscal code is checked.
-        """
-        # Arrange
-        company_vat = "06363391001"
-        partner = self.env["res.partner"].create(
-            {
-                "name": "Test partner",
-                "company_type": "company",
-            }
-        )
-        partner.l10n_it_codice_fiscale = company_vat
-        # pre-condition
-        self.assertFalse(isvalid(partner.l10n_it_codice_fiscale))
-
-        # Act
-        with self.assertRaises(ValidationError) as ve:
-            partner.company_type = "person"
-        exc_message = ve.exception.args[0]
-
-        # Assert
-        self.assertIn("fiscal code", exc_message)
-        self.assertIn("16 characters", exc_message)

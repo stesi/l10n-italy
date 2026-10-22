@@ -262,8 +262,8 @@ class AccountMoveInherit(models.Model):
             )
         return res
 
-    def _l10n_it_edi_get_values(self, pdf_values=None):
-        res = super()._l10n_it_edi_get_values(pdf_values)
+    def _l10n_it_edi_get_values(self, pdf_values=None, extra_attachments=None):
+        res = super()._l10n_it_edi_get_values(pdf_values, extra_attachments)
 
         causale_list = []
         if self.narration:
@@ -386,7 +386,8 @@ class AccountMoveInherit(models.Model):
                 [
                     {
                         "tax_rate": get_float(element_summary, ".//AliquotaIVA"),
-                        "non_taxable_nature": get_text(element_summary, ".//Natura"),
+                        "non_taxable_nature": get_text(element_summary, ".//Natura")
+                        or False,
                         "incidental_charges": get_float(
                             element_summary, ".//SpeseAccessorie"
                         ),
@@ -395,7 +396,8 @@ class AccountMoveInherit(models.Model):
                             element_summary, ".//ImponibileImporto"
                         ),
                         "amount_tax": get_float(element_summary, ".//Imposta"),
-                        "payability": get_text(element_summary, ".//EsigibilitaIVA"),
+                        "payability": get_text(element_summary, ".//EsigibilitaIVA")
+                        or False,
                         "law_reference": get_text(
                             element_summary, ".//RiferimentoNormativo"
                         ),

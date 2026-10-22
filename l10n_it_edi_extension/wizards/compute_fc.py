@@ -164,5 +164,4 @@ class WizardComputeFc(models.TransientModel):
                     )
                 )
             partner.l10n_it_codice_fiscale = c_f
-            partner.company_type = "person"
         return {"type": "ir.actions.act_window_close"}

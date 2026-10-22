@@ -3,3 +3,4 @@
   - Simone Rubino \<<simone.rubino@aion-tech.it>\>
 - Simone Rubino \<<simone.rubino88@gmail.com>\>
 - Nextev Srl \<<odoo@nextev.it>\>
+- Gabriele Portente \<<portente.g@stesi.consulting>\>

@@ -2,8 +2,7 @@
 # Copyright 2025 Giuseppe Borruso - Dinamiche Aziendali srl
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo import fields, models
 
 
 class ResPartnerInherit(models.Model):
@@ -44,29 +43,3 @@ class ResPartnerInherit(models.Model):
         "If filled in, generated bill lines will use this product when "
         "no other possible product is found.",
     )
-
-    @api.constrains(
-        "l10n_it_codice_fiscale",
-        "company_type",
-    )
-    def validate_codice_fiscale(self):
-        res = super().validate_codice_fiscale()
-        for partner in self:
-            if not partner.l10n_it_codice_fiscale:
-                # Because it is not mandatory
-                continue
-            elif partner.company_type == "person":
-                # Person case
-                if partner.company_name:
-                    # In E-commerce, if there is company_name,
-                    # the user might insert VAT in l10n_it_codice_fiscale field.
-                    # Perform the same check as Company case
-                    continue
-                if len(partner.l10n_it_codice_fiscale) != 16:
-                    # Check l10n_it_codice_fiscale length of a person
-                    msg = self.env._(
-                        "The fiscal code '%s' must have 16 characters.",
-                        partner.l10n_it_codice_fiscale,
-                    )
-                    raise ValidationError(msg)
-        return res
