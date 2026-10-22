@@ -5,8 +5,10 @@
 from datetime import date
 from unittest.mock import patch
 
-from odoo import tools
+from odoo import Command, tools
 from odoo.exceptions import MissingError
+from odoo.tests import HttpCase, new_test_user
+from odoo.tools import mute_logger
 
 from .common import Common
 
@@ -66,7 +68,7 @@ class TestFatturaPAXMLValidation(Common):
         self.assertEqual(move.partner_id.street, "VIALE ROMA 543")
         self.assertEqual(move.partner_id.state_id.code, "SS")
         self.assertEqual(move.partner_id.country_id.code, "IT")
-        self.assertEqual(move.partner_id.vat, "02780790107")
+        self.assertEqual(move.partner_id.vat, "IT02780790107")
         self.assertEqual(
             move.l10n_it_edi_tax_representative_id.name, "Rappresentante fiscale"
         )
@@ -396,7 +398,7 @@ class TestFatturaPAXMLValidation(Common):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test partner",
-                "vat": "02780790107",
+                "vat": "IT02780790107",
                 "l10n_it_edi_import_detail_level": "min",
             },
         )
@@ -431,6 +433,34 @@ class TestFatturaPAXMLValidation(Common):
         # Assert
         self.assertTrue(invoice.l10n_it_edi_ext_attachment_in_id)
 
+    def test_imported_attachment(self):
+        """The imported e-invoice is linked to the bill without duplicating it,
+        and the copies of the bill are not linked to it."""
+        # Arrange
+        invoice = self._assert_import_invoice(
+            "IT02780790107_11004.xml",
+            [
+                {},
+            ],
+        )
+        imported_attachment = invoice.l10n_it_edi_ext_attachment_in_id
+
+        # Act
+        invoice_copy = invoice.copy()
+
+        # Assert
+        self.assertEqual(
+            self.env["ir.attachment"].search_count(
+                [
+                    ("res_model", "=", invoice._name),
+                    ("res_id", "=", invoice.id),
+                    ("name", "=", imported_attachment.name),
+                ]
+            ),
+            1,
+        )
+        self.assertFalse(invoice_copy.l10n_it_edi_ext_attachment_in_id)
+
     def test_partner_default_product(self):
         """If the partner has a default product and no product is found,
         the partner's default product is used."""
@@ -438,7 +468,7 @@ class TestFatturaPAXMLValidation(Common):
         supplier = self.env["res.partner"].create(
             {
                 "name": "Test supplier",
-                "vat": "02780790107",
+                "vat": "IT02780790107",
             }
         )
         default_product = self.default_product.with_company(self.company)
@@ -477,7 +507,7 @@ class TestFatturaPAXMLValidation(Common):
         supplier = self.env["res.partner"].create(
             {
                 "name": "Test supplier",
-                "vat": "02780790107",
+                "vat": "IT02780790107",
                 "l10n_it_edi_import_detail_level": "tax",
             }
         )
@@ -502,3 +532,38 @@ class TestFatturaPAXMLValidation(Common):
                 },
             ],
         )
+
+
+class TestFatturaPAPreview(Common, HttpCase):
+    def test_preview_access(self):
+        """Only users that can read the bill get the preview of its e-invoice."""
+        # Arrange
+        invoice = self._assert_import_invoice(
+            "IT02780790107_11004.xml",
+            [
+                {},
+            ],
+        )
+        preview_url = f"/fatturapa/preview/{invoice.id}"
+        other_company = self.company_data["company"]
+        other_company_user = new_test_user(
+            self.env,
+            login="other_company_user",
+            groups="account.group_account_invoice",
+            company_id=other_company.id,
+            company_ids=[Command.set(other_company.ids)],
+        )
+        # pre-condition
+        self.assertNotEqual(invoice.company_id, other_company)
+
+        # Act
+        self.authenticate(other_company_user.login, other_company_user.login)
+        with mute_logger("odoo.http"):
+            other_company_response = self.url_open(preview_url)
+        self.authenticate(self.env.user.login, self.env.user.login)
+        user_response = self.url_open(preview_url)
+
+        # Assert
+        self.assertEqual(other_company_response.status_code, 403)
+        self.assertEqual(user_response.status_code, 200)
+        self.assertEqual(user_response.headers["Content-Type"], "application/pdf")
