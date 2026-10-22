@@ -4,7 +4,7 @@
 # Copyright 2017 Marco Calcagni - Dinamiche Aziendali srl
 # Copyright 2023 Simone Rubino - TAKOBI
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
@@ -15,13 +15,9 @@ class AccountRCTypeTax(models.Model):
     rc_type_id = fields.Many2one(
         "account.rc.type", string="RC type", required=True, ondelete="cascade"
     )
-    original_purchase_tax_id = fields.Many2one(
-        "account.tax", string="Original Purchase Tax", required=False
-    )
-    purchase_tax_id = fields.Many2one(
-        "account.tax", string="Purchase Tax", required=True
-    )
-    sale_tax_id = fields.Many2one("account.tax", string="Sale Tax", required=True)
+    original_purchase_tax_id = fields.Many2one("account.tax", required=False)
+    purchase_tax_id = fields.Many2one("account.tax", required=True)
+    sale_tax_id = fields.Many2one("account.tax", required=True)
     company_id = fields.Many2one(
         "res.company", string="Company", related="rc_type_id.company_id", store=True
     )
@@ -43,17 +39,18 @@ class AccountRCTypeTax(models.Model):
     def _constrain_supplier_self_invoice_mapping(self):
         for mapping in self:
             rc_type = mapping.rc_type_id
-            if rc_type.with_supplier_self_invoice:
-                if not mapping.original_purchase_tax_id:
-                    raise ValidationError(
-                        _(
-                            "Original Purchase Tax is required "
-                            "for Reverse Charge Type {rc_type_name} having "
-                            "With additional supplier self invoice enabled"
-                        ).format(
-                            rc_type_name=rc_type.display_name,
-                        )
+            if (
+                rc_type.with_supplier_self_invoice
+                and not mapping.original_purchase_tax_id
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Original Purchase Tax is required "
+                        "for Reverse Charge Type %(rc_type_name)s having "
+                        "With additional supplier self invoice enabled",
+                        rc_type_name=rc_type.display_name,
                     )
+                )
 
 
 class AccountRCType(models.Model):
@@ -113,7 +110,6 @@ class AccountRCType(models.Model):
     self_invoice_text = fields.Text("Text in Self Invoice")
     company_id = fields.Many2one(
         "res.company",
-        string="Company",
         required=True,
         default=lambda self: self.env.company,
     )
@@ -149,11 +145,10 @@ class AccountRCType(models.Model):
             else:
                 # Tax not found in mapping
                 raise UserError(
-                    _(
-                        "Can't find tax mapping for {tax_name} "
-                        "in Reverse Charge Type {rc_type_name}, "
-                        "please check the configuration."
-                    ).format(
+                    self.env._(
+                        "Can't find tax mapping for %(tax_name)s "
+                        "in Reverse Charge Type %(rc_type_name)s, "
+                        "please check the configuration.",
                         tax_name=tax.display_name,
                         rc_type_name=self.display_name,
                     )

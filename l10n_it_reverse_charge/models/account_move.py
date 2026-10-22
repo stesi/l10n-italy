@@ -6,7 +6,6 @@
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools.translate import _
 
 
 class AccountMoveLine(models.Model):
@@ -100,7 +99,7 @@ class AccountMove(models.Model):
         if original_invoice:
             supplier = original_invoice.partner_id
 
-        narration = _(
+        narration = self.env._(
             "Reverse charge self invoice.\n"
             "Supplier: %(supplier)s\n"
             "Reference: %(reference)s\n"
@@ -139,7 +138,7 @@ class AccountMove(models.Model):
         elif self.is_inbound():
             line_field = "debit"
         else:
-            raise UserError(_("Only inbound and outbound moves are supported"))
+            raise UserError(self.env._("Only inbound and outbound moves are supported"))
 
         is_zero = self.currency_id.is_zero
         for move_line in self.line_ids:
@@ -148,7 +147,8 @@ class AccountMove(models.Model):
                 break
         else:
             raise UserError(
-                _("No line to reconcile for reverse charge in {move}").format(
+                self.env._(
+                    "No line to reconcile for reverse charge in %(move)s",
                     move=self.display_name,
                 )
             )
@@ -343,11 +343,10 @@ class AccountMove(models.Model):
                     break
             else:
                 raise UserError(
-                    _(
+                    self.env._(
                         "No line found to reconcile between "
-                        "reverse charge invoice {invoice} "
-                        "and reverse charge payment {payment}."
-                    ).format(
+                        "reverse charge invoice %(invoice)s "
+                        "and reverse charge payment %(payment)s.",
                         invoice=self.display_name,
                         payment=payment.display_name,
                     )
@@ -390,7 +389,7 @@ class AccountMove(models.Model):
                 line_tax_ids = line.tax_ids
                 if not line_tax_ids:
                     raise UserError(
-                        _(
+                        self.env._(
                             "Invoice %(invoice)s, line\n"
                             " %(line)s\n"
                             " is RC but has not tax",
@@ -499,10 +498,11 @@ class AccountMove(models.Model):
                     invoice.rc_self_purchase_invoice_id.generate_self_invoice()
             elif rc_type.method == "integration":
                 raise UserError(
-                    _(
+                    self.env._(
                         "VAT integration RC type, "
-                        "defined in fiscal position {fp}, is not managed yet"
-                    ).format(fp=fp.display_name)
+                        "defined in fiscal position %(fp)s, is not managed yet",
+                        fp=fp.display_name,
+                    )
                 )
         return ret
 
