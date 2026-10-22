@@ -135,17 +135,21 @@ class WizardAccountMoveManageAsset(models.TransientModel):
             self.depreciation_type_ids = False
         if self.l10n_it_asset_id:
             self.move_line_ids = self.move_ids.mapped("line_ids").filtered(
-                lambda line: not line.asset_accounting_info_ids
-                and line.account_id
-                == self.l10n_it_asset_id.category_id.asset_account_id
+                lambda line: (
+                    not line.asset_accounting_info_ids
+                    and line.account_id
+                    == self.l10n_it_asset_id.category_id.asset_account_id
+                )
             )
 
     @api.onchange("category_id")
     def onchange_category_id(self):
         if self.category_id:
             self.move_line_ids = self.move_ids.mapped("line_ids").filtered(
-                lambda line: not line.asset_accounting_info_ids
-                and line.account_id == self.category_id.asset_account_id
+                lambda line: (
+                    not line.asset_accounting_info_ids
+                    and line.account_id == self.category_id.asset_account_id
+                )
             )
 
     @api.onchange("move_ids")
@@ -360,7 +364,7 @@ class WizardAccountMoveManageAsset(models.TransientModel):
 
         for dep in self.l10n_it_asset_id.depreciation_ids:
             (dep.line_ids - old_dep_lines).with_context(
-                **{"dismiss_date": self.dismiss_date}
+                dismiss_date=self.dismiss_date
             ).post_dismiss_asset()
 
         return self.l10n_it_asset_id

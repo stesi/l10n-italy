@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
   ~ Copyright 2023 Simone Rubino - Aion Tech
   ~ License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
   -->
 <odoo>
-    <record model="ir.ui.view" id="asset_dep_line_search_view">
+    <record id="asset_dep_line_search_view" model="ir.ui.view">
         <field name="name">asset.depreciation.line.view</field>
         <field name="model">asset.depreciation.line</field>
         <field name="arch" type="xml">

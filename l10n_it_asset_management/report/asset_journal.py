@@ -735,8 +735,9 @@ class ReportDepreciationLineByYear(models.TransientModel):
             [
                 line.amount
                 for line in self.dep_line_ids.filtered(
-                    lambda line: line.move_type == "depreciated"
-                    and not line.partial_dismissal
+                    lambda line: (
+                        line.move_type == "depreciated" and not line.partial_dismissal
+                    )
                 )
             ]
         )
@@ -744,8 +745,9 @@ class ReportDepreciationLineByYear(models.TransientModel):
             [
                 line.amount
                 for line in self.dep_line_ids.filtered(
-                    lambda line: line.move_type == "depreciated"
-                    and line.partial_dismissal
+                    lambda line: (
+                        line.move_type == "depreciated" and line.partial_dismissal
+                    )
                 )
             ]
         )
@@ -807,8 +809,9 @@ class ReportDepreciationLineByYear(models.TransientModel):
 
         type_mapping = {"in": {}, "out": {}}
         for dep_line in self.dep_line_ids.filtered(
-            lambda line: line.move_type in ("in", "out")
-            and line.depreciation_line_type_id
+            lambda line: (
+                line.move_type in ("in", "out") and line.depreciation_line_type_id
+            )
         ):
             dep_type = dep_line.depreciation_line_type_id
             if dep_type not in type_mapping[dep_line.move_type]:

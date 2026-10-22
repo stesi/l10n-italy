@@ -230,8 +230,9 @@ class AssetDepreciation(models.Model):
             )
         if any([m.state != "draft" for m in self.mapped("dismiss_move_id")]):
             deps = self.filtered(
-                lambda line: line.dismiss_move_id
-                and line.dismiss_move_id.state != "draft"
+                lambda line: (
+                    line.dismiss_move_id and line.dismiss_move_id.state != "draft"
+                )
             )
             name_list = "\n".join(deps.mapped("display_name"))
             raise ValidationError(
@@ -313,8 +314,9 @@ class AssetDepreciation(models.Model):
         """
         for dep in self:
             dep_lines = dep.line_ids.filtered(
-                lambda line: line.move_type == "depreciated"
-                and not line.partial_dismissal
+                lambda line: (
+                    line.move_type == "depreciated" and not line.partial_dismissal
+                )
             )
             if dep_lines:
                 dep.last_depreciation_date = max(dep_lines.mapped("date"))

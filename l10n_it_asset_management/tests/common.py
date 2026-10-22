@@ -223,7 +223,7 @@ class Common(TransactionCase):
         if override_journal is None:
             override_journal = self.env["account.journal"].browse()
         wiz_vals = asset.with_context(
-            **{"allow_reload_window": True}
+            allow_reload_window=True
         ).launch_wizard_generate_depreciations()
         wiz = (
             self.env["wizard.asset.generate.depreciation"]

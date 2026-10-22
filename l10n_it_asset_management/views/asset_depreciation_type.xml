@@ -4,7 +4,7 @@
   ~ License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
   -->
 <odoo>
-    <record model="ir.ui.view" id="asset_depreciation_type_tree_view">
+    <record id="asset_depreciation_type_tree_view" model="ir.ui.view">
         <field name="name">asset.depreciation.type.list.view</field>
         <field name="model">asset.depreciation.type</field>
         <field name="arch" type="xml">
@@ -17,7 +17,7 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="asset_depreciation_type_form_view">
+    <record id="asset_depreciation_type_form_view" model="ir.ui.view">
         <field name="name">asset.depreciation.type.form.view</field>
         <field name="model">asset.depreciation.type</field>
         <field name="arch" type="xml">

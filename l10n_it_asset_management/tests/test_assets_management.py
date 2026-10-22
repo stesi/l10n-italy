@@ -44,8 +44,9 @@ class TestAssets(Common):
         self.assertTrue(dep_lines)
         self.assertEqual(len(dep_lines), 2)
         civ_dep_lines = dep_lines.filtered(
-            lambda x: x.depreciation_id.type_id == civ_type
-            and x.move_type == "depreciated"
+            lambda x: (
+                x.depreciation_id.type_id == civ_type and x.move_type == "depreciated"
+            )
         )
         self.assertAlmostEqual(sum(civ_dep_lines.mapped("amount")), 375)
         self.assertEqual(asset.state, "partially_depreciated")
@@ -311,8 +312,9 @@ class TestAssets(Common):
         dep_lines = asset.depreciation_ids.line_ids
         self.assertEqual(len(dep_lines), 3)
         civ_dep_lines = dep_lines.filtered(
-            lambda x: x.depreciation_id.type_id == civ_type
-            and x.move_type == "depreciated"
+            lambda x: (
+                x.depreciation_id.type_id == civ_type and x.move_type == "depreciated"
+            )
         )
         self.assertAlmostEqual(sum(civ_dep_lines.mapped("amount")), 7000)
         self.assertEqual(asset.state, "totally_depreciated")
@@ -346,8 +348,9 @@ class TestAssets(Common):
         self._depreciate_asset(asset, current_year_depreciation_date)
         dep_lines = asset.depreciation_ids.line_ids
         civ_dep_lines = dep_lines.filtered(
-            lambda x: x.depreciation_id.type_id == civ_type
-            and x.move_type == "depreciated"
+            lambda x: (
+                x.depreciation_id.type_id == civ_type and x.move_type == "depreciated"
+            )
         )
         self.assertEqual(asset.state, "totally_depreciated")
         self.assertAlmostEqual(sum(civ_dep_lines.mapped("amount")), 9000)
@@ -418,8 +421,9 @@ class TestAssets(Common):
         dep_lines = asset.depreciation_ids.line_ids
         self.assertEqual(len(dep_lines), 2)
         civ_dep_lines = dep_lines.filtered(
-            lambda x: x.depreciation_id.type_id == civ_type
-            and x.move_type == "depreciated"
+            lambda x: (
+                x.depreciation_id.type_id == civ_type and x.move_type == "depreciated"
+            )
         )
         self.assertAlmostEqual(sum(civ_dep_lines.mapped("amount")), 7000 * 0.6)
         self.assertEqual(asset.state, "partially_depreciated")
@@ -454,8 +458,9 @@ class TestAssets(Common):
         dep_lines = asset.depreciation_ids.line_ids
         self.assertEqual(len(dep_lines), 4)
         civ_dep_lines = dep_lines.filtered(
-            lambda x: x.depreciation_id.type_id == civ_type
-            and x.move_type == "depreciated"
+            lambda x: (
+                x.depreciation_id.type_id == civ_type and x.move_type == "depreciated"
+            )
         )
         self.assertEqual(len(civ_dep_lines), 3)
         self.assertEqual(asset.state, "partially_depreciated")
