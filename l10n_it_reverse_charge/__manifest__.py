@@ -7,7 +7,7 @@
 
 {
     "name": "ITA - Inversione contabile",
-    "version": "19.0.0.0.1",
+    "version": "20.0.1.0.0",
     "category": "Localization/Italy",
     "summary": "Inversione contabile",
     "author": "Odoo Italia Network, Odoo Community Association (OCA)",
@@ -17,12 +17,11 @@
         "account",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/rc_type.xml",
         "views/account_move_views.xml",
         "views/account_fiscal_position_view.xml",
         "views/account_rc_type_view.xml",
-        "security/reverse_charge_security.xml",
     ],
     "installable": True,
 }

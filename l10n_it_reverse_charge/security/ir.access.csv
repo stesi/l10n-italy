@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_rc_type_user,account.rc.type.user,account.rc.type,account.group_account_invoice,r,
+access_account_rc_type_manager,account.rc.type.manager,account.rc.type,account.group_account_manager,crud,
+rc_type_comp_rule,Reverse Charge Type multi-company,account.rc.type,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"
+access_account_rc_type_tax_user,account.rc.type.tax.user,account.rc.type.tax,account.group_account_invoice,r,
+access_account_rc_type_tax_manager,account.rc.type.tax.manager,account.rc.type.tax,account.group_account_manager,crud,
+rc_type_tax_comp_rule,Tax Mapping for self invoices multi-company,account.rc.type.tax,,crud,"['|',('company_id','=',False),('company_id','in',company_ids)]"

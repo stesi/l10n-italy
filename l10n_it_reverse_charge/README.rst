@@ -230,6 +230,8 @@ Contributors
 
   - Simone Rubino <sir@takobi.online>
 
+- Gabriele Portente <portente.g@stesi.consulting>
+
 Maintainers
 -----------
 
