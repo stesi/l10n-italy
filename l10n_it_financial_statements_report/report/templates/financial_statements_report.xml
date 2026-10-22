@@ -212,15 +212,12 @@
                             t-att-style="style"
                             view-type="form"
                         >
-                            <t
-                                t-att-style="style"
-                                t-out="accounts_data[account_id]['code']"
-                            />
+                            <t t-out="accounts_data[account_id]['code']" />
                         </a>
                     </span>
                 </t>
                 <t t-elif="group_id">
-                    <t t-set="res_model" t-value="'account.group'" />
+                    <t t-set="res_model" t-value="'account.account'" />
                     <span>
                         <a
                             t-att-res-id="group_id"
@@ -228,7 +225,7 @@
                             t-att-style="style"
                             view-type="form"
                         >
-                            <t t-att-style="style" t-out="line.get('complete_code')" />
+                            <t t-out="line.get('complete_code')" />
                         </a>
                     </span>
                 </t>
@@ -244,15 +241,12 @@
                             t-att-style="style"
                             view-type="form"
                         >
-                            <t
-                                t-att-style="style"
-                                t-out="accounts_data[account_id]['name']"
-                            />
+                            <t t-out="accounts_data[account_id]['name']" />
                         </a>
                     </span>
                 </t>
                 <t t-elif="group_id">
-                    <t t-set="res_model" t-value="'account.group'" />
+                    <t t-set="res_model" t-value="'account.account'" />
                     <span>
                         <a
                             t-att-res-id="line.get('group_id')"
@@ -260,7 +254,7 @@
                             t-att-style="style"
                             view-type="form"
                         >
-                            <t t-att-style="style" t-out="line.get('name')" />
+                            <t t-out="line.get('name')" />
                         </a>
                     </span>
                 </t>
@@ -282,7 +276,6 @@
                             t-att-style="style"
                         >
                             <t
-                                t-att-style="style"
                                 t-out="line.get('ending_balance')"
                                 t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"
                             />
@@ -304,7 +297,6 @@
                             t-att-style="style"
                         >
                             <t
-                                t-att-style="style"
                                 t-out="line.get('ending_balance')"
                                 t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"
                             />
@@ -340,7 +332,6 @@
                                     t-att-style="style"
                                 >
                                     <t
-                                        t-att-style="style"
                                         t-out="line.get('ending_currency_balance')"
                                         t-options="{'widget': 'monetary', 'display_currency': currency}"
                                     />
@@ -362,7 +353,6 @@
                                     t-att-style="style"
                                 >
                                     <t
-                                        t-att-style="style"
                                         t-out="line.get('ending_currency_balance')"
                                         t-options="{'widget': 'monetary', 'display_currency': currency}"
                                     />
@@ -403,7 +393,7 @@
                             res-model="account.move.line"
                             t-att-style="partner_style"
                         >
-                            <t t-att-style="partner_style">
+                            <t>
                                 <!-- Leave empty -->
                             </t>
                         </a>
@@ -424,7 +414,6 @@
                             t-att-style="partner_style"
                         >
                             <t
-                                t-att-style="partner_style"
                                 t-out="partners_data.get(partner_id, {}).get('name', 'No partner allocated')"
                             />
                         </a>
@@ -446,7 +435,6 @@
                             t-att-style="partner_style"
                         >
                             <t
-                                t-att-style="partner_style"
                                 t-out="partner_line.get('ending_balance')"
                                 t-options="{'widget': 'monetary', 'display_currency': res_company.currency_id}"
                             />
@@ -468,7 +456,7 @@
                                 res-model="account.move.line"
                                 t-att-style="partner_style"
                             >
-                                <t t-att-style="partner_style">
+                                <t>
                                     <!-- Leave empty -->
                                 </t>
                             </a>
@@ -488,7 +476,7 @@
                                 res-model="account.move.line"
                                 t-att-style="partner_style"
                             >
-                                <t t-att-style="partner_style">
+                                <t>
                                     <!-- Leave empty -->
                                 </t>
                             </a>

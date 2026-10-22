@@ -85,6 +85,7 @@ class ReportFinancialStatementsReport(models.AbstractModel):
             if show_partner_details
             else trial_balance_data["trial_balance"]
         )
+        Account = self.env["account.account"]
         for trial_balance_line in trial_balance_lines:
             if show_partner_details:
                 line_id = trial_balance_line
@@ -94,15 +95,13 @@ class ReportFinancialStatementsReport(models.AbstractModel):
                 line_id = trial_balance_line["id"]
                 line_type = trial_balance_line["type"]
 
+            # Group rows are parent accounts of the hierarchy
+            account = Account
+            account_group = Account
             if line_type == "account_type":
-                account = self.env["account.account"].browse(line_id)
-                account_group = self.env["account.group"].browse()
+                account = Account.browse(line_id)
             elif line_type == "group_type":
-                account = self.env["account.account"].browse()
-                account_group = self.env["account.group"].browse(line_id)
-            else:
-                account = self.env["account.account"].browse()
-                account_group = self.env["account.group"].browse()
+                account_group = Account.browse(line_id)
 
             section = self.get_report_section(account, account_group)
             if not (section and section in valid_sections):
@@ -127,7 +126,7 @@ class ReportFinancialStatementsReport(models.AbstractModel):
                     "date_to": date_to,
                     "account_id": account.id,
                     "group_id": account_group.id,
-                    "compute_account_ids": account_group.compute_account_ids.ids,
+                    "compute_account_ids": trial_balance_line.get("account_ids", []),
                     "report_partner_ids": [
                         {
                             "date_from": date_from,
@@ -212,11 +211,18 @@ class ReportFinancialStatementsReport(models.AbstractModel):
 
     def get_report_section(self, account=None, group=None):
         section = ""
-        if not account and group and group.account_ids:
-            account = group.account_ids[0]
+        if not account and group:
+            account = self._get_group_first_account(group)
         if account:
             section = account.financial_statements_report_section
         return section
+
+    def _get_group_first_account(self, group):
+        """Return the first account below the parent account `group`."""
+        return self.env["account.account"].search(
+            [("id", "child_of", group.ids), ("id", "not in", group.ids)],
+            limit=1,
+        )
 
     @api.model
     def get_html(self, given_context=None):
@@ -237,7 +243,11 @@ class ReportFinancialStatementsReport(models.AbstractModel):
         if account:
             sign = account.account_balance_sign
         elif account_group:
-            sign = account_group.account_balance_sign
+            # The root of the hierarchy decides the sign of every level below it
+            root = account_group.parent_ids[:1]
+            first_account = self._get_group_first_account(root)
+            if first_account:
+                sign = first_account.account_balance_sign
         return sign
 
     @api.model
