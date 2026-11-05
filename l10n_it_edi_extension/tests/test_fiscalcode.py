@@ -1,7 +1,7 @@
 # Copyright 2024 Simone Rubino - Aion Tech
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from codicefiscale import isvalid
+from codicefiscale import codicefiscale
 
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase
@@ -92,7 +92,7 @@ class TestFiscalCode(TransactionCase):
             }
         )
         # pre-condition
-        self.assertFalse(isvalid(wrong_person_fiscalcode))
+        self.assertFalse(codicefiscale.is_valid(wrong_person_fiscalcode))
 
         with self.assertRaises(UserError) as ue:
             partner.l10n_it_codice_fiscale = wrong_person_fiscalcode
