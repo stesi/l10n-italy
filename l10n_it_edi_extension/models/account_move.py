@@ -221,11 +221,13 @@ class AccountMoveInherit(models.Model):
         if filetype == "fatturapa" and (
             fatturapa_attachment := self.l10n_it_edi_ext_attachment_in_id
         ):
-            return {
-                "filename": fatturapa_attachment.name,
-                "filetype": "xml",
-                "content": fatturapa_attachment.raw.content,
-            }
+            return [
+                {
+                    "filename": fatturapa_attachment.name,
+                    "filetype": "xml",
+                    "content": fatturapa_attachment.raw.content,
+                }
+            ]
         return super()._get_invoice_legal_documents(
             filetype, allow_fallback=allow_fallback
         )

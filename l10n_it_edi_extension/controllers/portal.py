@@ -37,6 +37,8 @@ class FatturaPAController(Controller):
 
         name = doc_data.get("filename", "")
         content = doc_data.get("content", b"")
+        # The e-invoice field of core returns a BinaryBytes, not bytes
+        content = getattr(content, "content", content)
         parser = etree.XMLParser(recover=True, resolve_entities=False)
         # The file may have a Cades signature, trying to remove it
         if (xml_tree := parse_xml(parser, name, content)) is None and (
@@ -78,11 +80,12 @@ class FatturaPAController(Controller):
             raise request.not_found()
         invoice.check_access("read")
 
-        doc_data = invoice.sudo()._get_invoice_legal_documents(
+        documents = invoice.sudo()._get_invoice_legal_documents(
             "fatturapa", allow_fallback=True
         )
-        if not doc_data:
+        if not documents:
             raise request.not_found()
+        doc_data = documents[0]
         if errors := doc_data.get("errors"):
             raise UserError(
                 request.env._("Error while creating XML:\n- %s", "\n- ".join(errors))

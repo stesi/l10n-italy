@@ -8,7 +8,7 @@ from unittest.mock import patch
 from odoo import Command, tools
 from odoo.exceptions import MissingError
 from odoo.tests import HttpCase, new_test_user
-from odoo.tools import mute_logger
+from odoo.tools import BinaryBytes, mute_logger
 
 from .common import Common
 
@@ -590,3 +590,38 @@ class TestFatturaPAPreview(Common, HttpCase):
         self.assertEqual(other_company_response.status_code, 403)
         self.assertEqual(user_response.status_code, 200)
         self.assertEqual(user_response.headers["Content-Type"], "application/pdf")
+
+    def test_preview_customer_invoice(self):
+        """The preview of a customer invoice renders its stored e-invoice."""
+        # Arrange
+        invoice = self.init_invoice(
+            "out_invoice",
+            amounts=[100],
+            company=self.company,
+            partner=self.italian_partner_a,
+            taxes=self.default_tax,
+        )
+        invoice.action_post()
+        path = f"{self.module}/tests/import_xmls/IT02780790107_11004.xml"
+        with tools.file_open(path, mode="rb") as file:
+            invoice.write(
+                {
+                    "l10n_it_edi_attachment_file": BinaryBytes(file.read()),
+                    "l10n_it_edi_attachment_name": "IT02780790107_11004.xml",
+                }
+            )
+        self.authenticate(self.env.user.login, self.env.user.login)
+
+        # Act
+        with patch.object(
+            self.registry["ir.actions.report"],
+            "_run_pdf_engine_without_processing",
+            return_value=b"%PDF-1.4",
+        ) as pdf_engine:
+            response = self.url_open(f"/fatturapa/preview/{invoice.id}")
+
+        # Assert
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["Content-Type"], "application/pdf")
+        rendered_html = pdf_engine.call_args.args[-1][0]
+        self.assertIn("AMMINISTRAZIONE BETA", rendered_html)
