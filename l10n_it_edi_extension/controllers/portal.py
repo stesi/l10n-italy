@@ -71,7 +71,6 @@ class FatturaPAController(Controller):
         ],
         type="http",
         auth="user",
-        website=True,
     )
     def fatturapa_preview(self, invoice_id, **data):
         invoice = request.env["account.move"].browse(int(invoice_id)).exists()
