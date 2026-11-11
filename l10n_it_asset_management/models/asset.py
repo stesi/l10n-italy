@@ -133,7 +133,8 @@ class Asset(models.Model):
     @api.depends("name", "code")
     def _compute_display_name(self):
         for asset in self:
-            name = asset.name.strip()
+            # New records (e.g. while the form is open) have no name yet
+            name = asset.name.strip() if asset.name else ""
             code = asset.code.strip() if asset.code else None
 
             asset.display_name = f"[{code}] {name}" if code else name
