@@ -8,7 +8,7 @@
     "version": "18.0.1.0.0",
     "category": "Banking",
     "author": "Openforce di Alessandro Camilli, Odoo Community Association (OCA)",
-    "website": "https://github.com/OCA/l10n-italy" "/tree/18.0/l10n_it_sct_cbi",
+    "website": "https://github.com/OCA/l10n-italy",
     "license": "AGPL-3",
     "maintainers": [
         "monen17",

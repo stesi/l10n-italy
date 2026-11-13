@@ -462,7 +462,7 @@ class AccountPaymentOrder(models.Model):
             transactions_amount_node,
         ) = self.generate_start_payment_info_block(
             pain_root,
-            "self.name + '-' " "+ requested_date.replace('-', '')  + '-' + priority",
+            "self.name + '-' + requested_date.replace('-', '')  + '-' + priority",
             priority,
             False,
             False,
