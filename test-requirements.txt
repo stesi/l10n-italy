@@ -5,3 +5,6 @@ odoo-addon-report_xlsx @ git+https://github.com/OCA/reporting-engine@refs/pull/1
 odoo-addon-report_xlsx_helper @ git+https://github.com/OCA/reporting-engine@refs/pull/1214/head#subdirectory=report_xlsx_helper
 odoo-addon-delivery_carrier_partner @ git+https://github.com/OCA/delivery-carrier@refs/pull/1274/head#subdirectory=delivery_carrier_partner
 odoo-addon-partner_firstname @ git+https://github.com/OCA/partner-contact@refs/pull/2485/head#subdirectory=partner_firstname
+odoo-addon-account_banking_pain_base @ git+https://github.com/OCA/bank-payment@refs/pull/1638/head#subdirectory=account_banking_pain_base
+odoo-addon-account_payment_order @ git+https://github.com/OCA/bank-payment@refs/pull/1636/head#subdirectory=account_payment_order
+odoo-addon-account_payment_mode @ git+https://github.com/OCA/bank-payment@refs/pull/1635/head#subdirectory=account_payment_mode

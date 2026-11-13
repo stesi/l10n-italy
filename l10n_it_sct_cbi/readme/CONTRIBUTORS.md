@@ -5,3 +5,4 @@
 - [Aion Tech](https://aiontech.company/):
   - Simone Rubino \<<simone.rubino@aion-tech.it>\>
 - Simone Rubino \<<simone.rubino88@gmail.com>\>
+- Michele Di Croce \<<dicroce.m@stesi.consulting>\>

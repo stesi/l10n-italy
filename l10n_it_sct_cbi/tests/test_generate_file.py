@@ -1,7 +1,6 @@
 #  Copyright 2024 Simone Rubino - Aion Tech
 #  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import base64
 
 from lxml import etree
 
@@ -19,24 +18,22 @@ class TestGenerateFile(AccountTestInvoicingCommon):
     def setUpClass(cls):
         super().setUpClass()
 
+        cls.env.user.group_ids |= cls.env.ref(
+            "account_payment_order.group_account_payment"
+        )
         company = cls.env.company
         company.initiating_party_identifier = "CUC Code"
         company.initiating_party_issuer = "CBI"
 
-        company_bank_account_form = Form(cls.env["res.partner.bank"])
-        company_bank_account_form.acc_number = "IT89O0300203280429513916296"
-        company_bank_account_form.partner_id = company.partner_id
-        cls.company_bank_account = company_bank_account_form.save()
+        cls.company_bank_account = cls.env["res.partner.bank"].create(
+            {
+                "account_number": "IT89O0300203280429513916296",
+                "partner_id": company.partner_id.id,
+            }
+        )
 
         cls.bank_journal = cls.company_data["default_journal_bank"]
         cls.bank_journal.bank_account_id = cls.company_bank_account
-
-        cls.supplier_bank = cls.env["res.bank"].create(
-            {
-                "name": "Test supplier bank",
-                "bic": "TESTBICA",
-            }
-        )
 
         cls.supplier = cls.env["res.partner"].create(
             {
@@ -44,8 +41,9 @@ class TestGenerateFile(AccountTestInvoicingCommon):
                 "bank_ids": [
                     Command.create(
                         {
-                            "acc_number": "IT48N0300203280543765183341",
-                            "bank_id": cls.supplier_bank.id,
+                            "account_number": "IT48N0300203280543765183341",
+                            "bank_name": "Test supplier bank",
+                            "bank_bic": "TESTBICA",
                         }
                     ),
                 ],
@@ -107,7 +105,7 @@ class TestGenerateFile(AccountTestInvoicingCommon):
         payment_att = self._get_payment_attachment(bills)
 
         # Assert
-        payment_tree = etree.fromstring(base64.b64decode(payment_att.datas))
+        payment_tree = etree.fromstring(payment_att.raw.content)
         namespaces = payment_tree.nsmap
         bills_refs_node = payment_tree.find(
             ".//PMRQ:RmtInf//PMRQ:Ustrd",
@@ -156,7 +154,7 @@ class TestGenerateFile(AccountTestInvoicingCommon):
         payment_att = self._get_record_from_action(payment_file_action)
 
         # Assert
-        payment_tree = etree.fromstring(base64.b64decode(payment_att.datas))
+        payment_tree = etree.fromstring(payment_att.raw.content)
         namespaces = payment_tree.nsmap
         bills_refs_node = payment_tree.find(
             ".//PMRQ:RmtInf//PMRQ:Ustrd",

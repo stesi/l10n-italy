@@ -8,9 +8,8 @@ from collections import defaultdict
 
 from lxml import etree
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.fields import first
 
 
 class AccountPaymentOrder(models.Model):
@@ -39,7 +38,7 @@ class AccountPaymentOrder(models.Model):
             iban_node = parent_node.find(f".//{party_type}Acct/Id/IBAN")
             if iban_node is None:
                 raise UserError(
-                    _(
+                    self.env._(
                         "Bank account '%(partner_bank)s' must have a valid IBAN",
                         partner_bank=partner_bank.display_name,
                     )
@@ -75,10 +74,10 @@ class AccountPaymentOrder(models.Model):
             full_debtor_data = True
             if not partner_bank.bank_bic:
                 raise UserError(
-                    _(
+                    self.env._(
                         "BIC is mandatory for Payment Type Code '%(pain_flavor)s', "
                         "but the bank %(bank)s of %(partner_bank)s has no BIC.\n",
-                        bank=partner_bank.bank_id.display_name,
+                        bank=partner_bank.bank_name,
                         partner_bank=partner_bank.display_name,
                         pain_flavor=pain_flavor,
                     )
@@ -100,8 +99,8 @@ class AccountPaymentOrder(models.Model):
                 party_agent_institution_node.remove(othr)
 
             iban = (
-                partner_bank.sanitized_acc_number
-                if partner_bank.acc_type == "iban"
+                partner_bank.sanitized_account_number
+                if partner_bank.account_type == "iban"
                 else ""
             )
 
@@ -114,10 +113,10 @@ class AccountPaymentOrder(models.Model):
                 abi_code = iban[5:10]
             if not abi_code:
                 raise UserError(
-                    _(
+                    self.env._(
                         "ABI is mandatory for Payment Type Code '%(pain_flavor)s', "
                         "but the bank %(bank)s of %(partner_bank)s has no ABI.\n",
-                        bank=partner_bank.bank_id.display_name,
+                        bank=partner_bank.bank_name,
                         partner_bank=partner_bank.display_name,
                         pain_flavor=pain_flavor,
                     )
@@ -248,7 +247,7 @@ class AccountPaymentOrder(models.Model):
 
         key = (requested_date, priority)
         """
-        payment_line = first(line.payment_line_ids)
+        payment_line = line.payment_line_ids[:1]
 
         requested_date = fields.Date.to_string(line.date)
         priority = payment_line.priority
@@ -270,7 +269,7 @@ class AccountPaymentOrder(models.Model):
 
     def _l10n_it_sct_cbi_unsupported_pain_exception(self, pain_flavor):
         return UserError(
-            _(
+            self.env._(
                 "Payment Type Code '%(pain_flavor)s' is not supported.\n"
                 "The only Payment Type Codes supported for SEPA Credit Transfers "
                 "'CBIBdyPaymentRequest.00.04.01' and "
@@ -387,7 +386,7 @@ class AccountPaymentOrder(models.Model):
         instructed_amount.text = f"{line.amount:.2f}"
         if not line.partner_bank_id:
             raise UserError(
-                _(
+                self.env._(
                     "Bank account is missing on the bank payment line "
                     "of partner '%(partner)s' (reference '%(reference)s').",
                     partner=line.partner_id.name,
@@ -415,8 +414,8 @@ class AccountPaymentOrder(models.Model):
             )
             iso_country = False
             iban = (
-                line.bank_id.sanitized_acc_number
-                if line.bank_id.acc_type == "iban"
+                line.partner_bank_id.sanitized_account_number
+                if line.partner_bank_id.account_type == "iban"
                 else ""
             )
             if iban:
@@ -425,7 +424,7 @@ class AccountPaymentOrder(models.Model):
                 iso_country = creditor_partner.country_id.code
             if not iso_country:
                 raise UserError(
-                    _(
+                    self.env._(
                         "Missing Country for Partner '%(partner)s' (payment "
                         "order line reference '%(reference)s')",
                         partner=line.partner_id.name,
@@ -486,7 +485,7 @@ class AccountPaymentOrder(models.Model):
         transactions_amount = 0.0
         for transaction in transactions:
             (
-                transaction_node,
+                _transaction_node,
                 transaction_amount,
             ) = self._l10n_it_sct_cbi_generate_transaction_block(
                 payment_node, transaction, gen_args
@@ -527,13 +526,13 @@ class AccountPaymentOrder(models.Model):
 
             # Header
             (
-                group_header_node,
+                _group_header_node,
                 transactions_number_node,
                 transactions_amount_node,
             ) = self.generate_group_header_block(pain_root, gen_args)
 
             (
-                payment_node,
+                _payment_node,
                 payment_transactions_number,
                 payment_transactions_amount,
             ) = self._l10n_it_sct_cbi_generate_payment_block(
