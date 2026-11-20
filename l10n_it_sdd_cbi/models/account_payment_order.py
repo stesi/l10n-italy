@@ -31,8 +31,8 @@ class AccountPaymentOrderInherit(models.Model):
     @api.model
     def _is_italian_bank(self, partner_bank):
         return (
-            partner_bank.acc_type == "iban"
-            and partner_bank.sanitized_acc_number.upper().startswith("IT")
+            partner_bank.account_type == "iban"
+            and partner_bank.sanitized_account_number.upper().startswith("IT")
         )
 
     @api.model

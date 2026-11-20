@@ -1,1 +1,2 @@
 - Giuseppe Borruso
+- Michele Di Croce \<<dicroce.m@stesi.consulting>\>
